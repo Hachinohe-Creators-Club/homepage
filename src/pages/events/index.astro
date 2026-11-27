@@ -1,0 +1,175 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { formatShort, isoDate, loadEvents, type EventFields } from "../../lib/events";
+
+const { upcoming, past, cacheHint } = await loadEvents();
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const groups = [
+	{ id: "upcoming-title", title: "これからのイベント", entries: upcoming, past: false, empty: "これからのイベントは準備中です。" },
+	{ id: "past-title", title: "これまでのイベント", entries: past, past: true, empty: "まだありません。" },
+];
+---
+
+<Base title="イベント" description="クリエイターズジャムをはじめ、八戸クリエイターズクラブが開催するイベントです。">
+	<SiteHeader />
+	<Breadcrumb items={[{ label: "イベント" }]} />
+
+	<main id="main" class="frame events-main">
+		<div class="intro">
+			<p class="eyebrow" lang="en">EVENTS</p>
+			<h1 class="page-title">イベント</h1>
+			<p class="intro-text">クリエイターズジャムをはじめ、八戸クリエイターズクラブが開催するイベントです。</p>
+		</div>
+
+		{
+			groups.map((g) => (
+				<section class="group" aria-labelledby={g.id}>
+					<h2 id={g.id} class="group-title">{g.title}</h2>
+					<div class="group-body">
+						{g.entries.length > 0 ? (
+							<ul class="event-list">
+								{g.entries.map((e) => {
+									const data = e.data as EventFields;
+									return (
+										<li>
+											<a href={`/events/${e.id}`} class="event-row">
+												<time class:list={["event-row-date", { past: g.past }]} datetime={isoDate(data)}>
+													{formatShort(data)}
+												</time>
+												<span class="event-row-title">{data.title}</span>
+												{data.lead && <span class="event-row-desc">{data.lead}</span>}
+											</a>
+										</li>
+									);
+								})}
+							</ul>
+						) : (
+							<p>{g.empty}</p>
+						)}
+						{g.past && (
+							<a href="https://kazewaraudo.net/creatorsjam/" class="text-link more">
+								それ以前の開催記録を見る（風笑堂） →
+							</a>
+						)}
+					</div>
+				</section>
+			))
+		}
+	</main>
+</Base>
+
+<style>
+	.events-main {
+		padding-top: 80px;
+		padding-bottom: 120px;
+		display: flex;
+		flex-direction: column;
+		gap: 72px;
+	}
+	.intro {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+	.intro .eyebrow {
+		margin: 0;
+	}
+	.intro-text {
+		color: var(--color-muted);
+	}
+	.group {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 32px 48px;
+	}
+	.group-title {
+		flex: 1 1 220px;
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 24px;
+		line-height: 1.5;
+	}
+	.group-body {
+		flex: 4 1 640px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+	.event-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--color-divider);
+	}
+	.event-list li {
+		border-bottom: 1px solid var(--color-divider);
+	}
+	.event-row {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 28px 0;
+		color: var(--color-ink);
+		text-decoration: none;
+	}
+	.event-row-date {
+		font-family: var(--font-latin);
+		font-weight: 700;
+		font-size: 16px;
+		color: var(--color-red-text);
+	}
+	.event-row-date.past {
+		color: var(--color-muted);
+	}
+	.event-row-title {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 22px;
+		line-height: 1.5;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.25em;
+	}
+	.event-row:hover .event-row-title {
+		text-decoration-thickness: 3px;
+	}
+	.event-row-desc {
+		font-size: 16px;
+		color: var(--color-muted);
+	}
+	.more {
+		align-self: flex-start;
+	}
+
+	@media (max-width: 767px) {
+		.events-main {
+			padding-top: 48px;
+			padding-bottom: 72px;
+			gap: 48px;
+		}
+		.group {
+			flex-direction: column;
+			gap: 4px;
+		}
+		.group-title {
+			flex-basis: auto;
+			font-size: 20px;
+		}
+		.group-body {
+			flex-basis: auto;
+		}
+		.event-list {
+			border-top: none;
+		}
+		.event-row {
+			padding: 20px 0;
+		}
+		.event-row-title {
+			font-size: 18px;
+		}
+	}
+</style>

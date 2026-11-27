@@ -1,0 +1,28 @@
+---
+interface Crumb {
+	label: string;
+	href?: string;
+}
+interface Props {
+	items: Crumb[];
+}
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumb" aria-label="パンくずリスト">
+	<ol>
+		<li><a href="/">トップ</a></li>
+		{
+			items.map((item) => (
+				<>
+					<li class="sep" aria-hidden="true">/</li>
+					{item.href ? (
+						<li><a href={item.href}>{item.label}</a></li>
+					) : (
+						<li aria-current="page">{item.label}</li>
+					)}
+				</>
+			))
+		}
+	</ol>
+</nav>

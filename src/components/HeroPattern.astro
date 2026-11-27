@@ -1,0 +1,53 @@
+---
+/**
+ * ファーストビューの背景模様。
+ * 「C」を縦に4つつないだ形を、横に並べて段をずらしています。
+ */
+const rows = 5;
+const cols = 14;
+---
+
+<div class="pattern" role="img" aria-label="「C」の字を縦に4つつないだ形が、背景いっぱいに並んだ模様">
+	{
+		Array.from({ length: rows }, () => (
+			<div class="row">
+				{Array.from({ length: cols }, () => (
+					<img src="/images/pattern-c.png" alt="" width="469" height="1481" decoding="async" />
+				))}
+			</div>
+		))
+	}
+</div>
+
+<style>
+	.pattern {
+		--size: 116px;
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+	}
+	.row {
+		display: flex;
+		gap: 12px;
+		flex: none;
+	}
+	.row + .row {
+		margin-top: -26px;
+	}
+	img {
+		display: block;
+		flex: none;
+		width: var(--size);
+		height: calc(var(--size) * 1481 / 469);
+		max-width: none;
+	}
+	@media (max-width: 767px) {
+		.pattern {
+			--size: 80px;
+		}
+	}
+</style>

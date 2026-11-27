@@ -1,0 +1,35 @@
+---
+import type { ImageValue } from "emdash";
+import { Image } from "emdash/ui";
+
+interface Props {
+	value: { image?: ImageValue | null; caption?: string };
+}
+const { value } = Astro.props;
+---
+
+{
+	value.image && (
+		<figure class="figure">
+			<Image image={value.image} />
+			{value.caption && <figcaption>{value.caption}</figcaption>}
+		</figure>
+	)
+}
+
+<style>
+	.figure {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+	.figure :global(img) {
+		width: 100%;
+		height: auto;
+		border-radius: 16px;
+	}
+	figcaption {
+		font-size: 16px;
+		color: var(--color-muted);
+	}
+</style>

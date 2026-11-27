@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+---
+
+<Base title="ページが見つかりません">
+	<SiteHeader />
+	<main id="main" class="frame not-found">
+		<p class="eyebrow" lang="en">404 NOT FOUND</p>
+		<h1 class="page-title">ページが見つかりません</h1>
+		<p>URLが変わったか、ページが削除された可能性があります。</p>
+		<a href="/" class="text-link">トップへ戻る</a>
+	</main>
+</Base>
+
+<style>
+	.not-found {
+		padding-top: 96px;
+		padding-bottom: 120px;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+	}
+	.not-found .eyebrow {
+		margin: 0;
+	}
+</style>

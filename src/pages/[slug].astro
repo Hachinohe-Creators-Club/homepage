@@ -1,0 +1,113 @@
+---
+/**
+ * 管理画面の「固定ページ」で作ったページ（お知らせなど）。
+ * /about・/privacy・/events は専用のページが優先されます。
+ */
+import { getEmDashEntry, getSeoMeta, decodeSlug, getSiteSettings } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { resolveSiteIdentity } from "../utils/site-identity";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: page, cacheHint } = await getEmDashEntry("pages", slug);
+if (!page) return Astro.rewrite("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const data = page.data as { id: string; title: string; eyebrow?: string; content?: unknown[] };
+const { siteTitle } = resolveSiteIdentity(await getSiteSettings());
+const seo = getSeoMeta(page, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	path: Astro.url.pathname.replace(/\/$/, ""),
+});
+---
+
+<Base
+	title={data.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	content={{ collection: "pages", id: data.id, slug }}
+>
+	<SiteHeader />
+	<Breadcrumb items={[{ label: data.title }]} />
+
+	<main id="main" class="doc">
+		<div class="doc-head">
+			{data.eyebrow && <p class="eyebrow" lang="en" {...page.edit.eyebrow}>{data.eyebrow}</p>}
+			<h1 class="doc-title" {...page.edit.title}>{data.title}</h1>
+		</div>
+		<div class="prose">
+			<PortableText value={data.content as never} />
+		</div>
+	</main>
+</Base>
+
+<style>
+	.doc {
+		max-width: 800px;
+		margin: 0 auto;
+		padding: 80px var(--gutter) 120px;
+		display: flex;
+		flex-direction: column;
+		gap: 48px;
+	}
+	.doc-head {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+	.doc-head .eyebrow {
+		margin: 0;
+	}
+	.doc-title {
+		font-family: var(--font-heading);
+		font-weight: 900;
+		font-size: 40px;
+		line-height: 1.35;
+	}
+	.prose {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+	.prose :global(h2) {
+		margin-top: 24px;
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 22px;
+		line-height: 1.5;
+	}
+	.prose :global(h3) {
+		margin-top: 12px;
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 19px;
+	}
+	.prose :global(p),
+	.prose :global(ul),
+	.prose :global(ol) {
+		margin: 0;
+	}
+	.prose :global(a) {
+		color: var(--color-red-text);
+		font-weight: 700;
+	}
+	.prose :global(img) {
+		border-radius: var(--radius);
+	}
+	@media (max-width: 767px) {
+		.doc {
+			padding-top: 40px;
+			padding-bottom: 72px;
+			gap: 32px;
+		}
+		.doc-title {
+			font-size: 28px;
+		}
+	}
+</style>

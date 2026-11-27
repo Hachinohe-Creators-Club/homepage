@@ -1,0 +1,33 @@
+---
+import { PortableText } from "emdash/ui";
+
+interface Props {
+	value: { heading?: string; body?: unknown[] };
+}
+const { value } = Astro.props;
+---
+
+<section class="block">
+	{value.heading && <h2 class="block-heading">{value.heading}</h2>}
+	{value.body && <div class="prose"><PortableText value={value.body as never} /></div>}
+</section>
+
+<style>
+	.block {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+	.prose :global(p) {
+		margin: 0;
+	}
+	.prose {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+	.prose :global(a) {
+		color: var(--color-red-text);
+		font-weight: 700;
+	}
+</style>

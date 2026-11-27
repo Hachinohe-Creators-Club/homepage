@@ -1,0 +1,504 @@
+---
+import { getEmDashCollection } from "emdash";
+import Base from "../layouts/Base.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import HeroPattern from "../components/HeroPattern.astro";
+import MemberList from "../components/MemberList.astro";
+import { formatMeta, formatMonth, isoDate, loadEvents, type EventFields } from "../lib/events";
+
+const [{ upcoming, cacheHint: eventsHint }, membersResult] = await Promise.all([
+	loadEvents(),
+	getEmDashCollection("members", { status: "published", limit: 200 }),
+]);
+if (Astro.cache?.enabled) {
+	Astro.cache.set(eventsHint);
+	Astro.cache.set(membersResult.cacheHint);
+}
+
+const members = [...membersResult.entries].sort((a, b) =>
+	String((a.data as { kana?: string }).kana ?? "").localeCompare(
+		String((b.data as { kana?: string }).kana ?? ""),
+		"ja",
+	),
+);
+const topEvents = upcoming.slice(0, 3);
+---
+
+<Base title="八戸クリエイターズクラブ">
+	<div class="on-red red-area">
+		<SiteHeader variant="overlay" />
+
+		<main id="main">
+			<section id="top" class="hero" aria-label="ファーストビュー">
+				<HeroPattern />
+				<h1 class="hero-logo">
+					<img src="/images/logo-white.png" alt="八戸クリエイターズクラブ" width="1078" height="731" />
+				</h1>
+			</section>
+
+			<section id="about" class="about" aria-labelledby="about-title">
+				<div class="frame about-inner">
+					<div class="about-head">
+						<p class="eyebrow" lang="en">ABOUT</p>
+						<h2 id="about-title" class="about-title">八戸クリエイターズクラブ<br />について</h2>
+					</div>
+					<div class="about-body">
+						<p class="about-lead">八戸クリエイターズクラブは、<br />八戸圏域を中心に活動するクリエイター集団です。</p>
+						<p class="about-text">
+							デザイナー、エンジニア、Webディレクター、ライターなど、さまざまな職種のプロが集まり、学び合いながら、地域の課題にクリエイティブで向き合っています。
+						</p>
+						<a href="/about" class="pill pill--outline about-more">当会について詳しく →</a>
+					</div>
+				</div>
+			</section>
+		</main>
+	</div>
+
+	<section id="members" class="section" aria-labelledby="members-title">
+		<div class="frame stack-48">
+			<div>
+				<p class="eyebrow" lang="en">MEMBERS</p>
+				<h2 id="members-title" class="section-title">メンバー</h2>
+			</div>
+			{
+				members.length > 0 ? (
+					<MemberList members={members} />
+				) : (
+					<p>メンバーは準備中です。</p>
+				)
+			}
+		</div>
+	</section>
+
+	<section id="jam" class="section section--pale" aria-labelledby="jam-title">
+		<div class="frame stack-56">
+			<div class="split">
+				<div class="split-head">
+					<p class="eyebrow" lang="en">CREATORS JAM</p>
+					<h2 id="jam-title" class="section-title jam-title">
+						クリエイターズジャムは、<br />八戸クリエイターズクラブが<br />引き継ぎます
+					</h2>
+				</div>
+				<div class="split-body jam-body">
+					<p>
+						「クリエイターズジャム」は、風笑堂を運営する<a href="https://hamatoyamato.jp/" class="text-link">合同会社浜と山と</a>と、八戸市のクリエイティブとデザインのスタジオ<a href="https://asobis.com/" class="text-link">アソビス</a>の共同企画として、2023年4月から開催してきたイベントです。さまざまな職域のクリエイターが学び、つながる場として続いてきました。
+					</p>
+					<p>このジャムで生まれたつながりから八戸クリエイターズクラブが生まれ、これからは当会がクリエイターズジャムを運営します。</p>
+				</div>
+			</div>
+
+			<ol class="history">
+				<li>
+					<span class="history-when" lang="en">2023.04</span>
+					<span class="history-what">浜と山と × アソビスの共同企画としてスタート</span>
+				</li>
+				<li>
+					<span class="history-when" lang="en">Vol.1 – Vol.20</span>
+					<span class="history-what">講座・トーク・マーケットなどを20回以上開催</span>
+				</li>
+				<li class="history-now">
+					<span class="history-when history-when--ja">これから</span>
+					<span class="history-what">八戸クリエイターズクラブが運営</span>
+				</li>
+			</ol>
+
+			<a href="https://kazewaraudo.net/creatorsjam/" class="text-link self-start">これまでの開催記録を見る（風笑堂） →</a>
+		</div>
+	</section>
+
+	<section id="events" class="section section--ruled" aria-labelledby="events-title">
+		<div class="frame stack-48">
+			<div class="row-head">
+				<div>
+					<p class="eyebrow" lang="en">EVENTS</p>
+					<h2 id="events-title" class="section-title">イベント</h2>
+				</div>
+				<a href="/events" class="text-link">イベント一覧へ →</a>
+			</div>
+			{
+				topEvents.length > 0 ? (
+					<ul class="event-cards">
+						{topEvents.map((e) => {
+							const data = e.data as EventFields;
+							const meta = formatMeta(data);
+							return (
+								<li>
+									<a href={`/events/${e.id}`} class="event-card">
+										<span class="event-card-top">
+											<time class="event-card-date" datetime={isoDate(data)}>{formatMonth(data)}</time>
+											{data.kind && <span class="tag">{data.kind}</span>}
+										</span>
+										<span class="event-card-title">{data.title}</span>
+										{data.lead && <span class="event-card-desc">{data.lead}</span>}
+										{meta && <span class="event-card-meta">{meta}</span>}
+									</a>
+								</li>
+							);
+						})}
+					</ul>
+				) : (
+					<p>これからのイベントは準備中です。</p>
+				)
+			}
+		</div>
+	</section>
+
+	<section id="consult" class="consult-wrap" aria-labelledby="consult-title">
+		<div class="frame">
+			<div class="consult on-red">
+				<div class="consult-text">
+					<p class="eyebrow" lang="en">CONSULT</p>
+					<h2 id="consult-title" class="consult-title">クリエイターに相談したい方へ</h2>
+					<p>
+						デザイン、Web、写真、映像、編集など、ご相談の内容に合う会員をご紹介します。当会は窓口として紹介までを行い、お仕事は会員と直接ご相談いただきます。
+					</p>
+				</div>
+				<a href="/about#consult" class="pill pill--white">相談フォームへ</a>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.red-area {
+		position: relative;
+	}
+
+	/* ファーストビュー：ヘッダーの下まで赤い背景を広げる */
+	.hero {
+		position: relative;
+		overflow: hidden;
+		margin-top: calc(var(--header-h) * -1);
+		min-height: 505px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: calc(var(--header-h) + 48px) var(--gutter) 64px;
+	}
+	.hero-logo {
+		position: relative;
+		display: flex;
+		padding: 16px 24px;
+	}
+	.hero-logo img {
+		display: block;
+		width: 360px;
+		max-width: 70vw;
+		height: auto;
+	}
+
+	.about {
+		border-top: 1px solid var(--color-divider-on-red);
+	}
+	.about-inner {
+		padding-top: var(--section-y);
+		padding-bottom: var(--section-y);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 48px;
+		align-items: flex-end;
+	}
+	.about-head {
+		flex: 1 1 300px;
+		min-width: 0;
+	}
+	.about-title {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 30px;
+		line-height: 1.45;
+	}
+	.about-body {
+		flex: 2 1 560px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+	.about-lead {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 28px;
+		line-height: 1.6;
+	}
+	.about-text {
+		font-size: 17px;
+		line-height: 1.9;
+	}
+	.about-more {
+		align-self: flex-start;
+		color: var(--color-on-red);
+	}
+
+	.section {
+		padding: var(--section-y) 0;
+	}
+	.section--pale {
+		background: var(--color-pale);
+		border-top: 1px solid var(--color-divider);
+	}
+	.section--ruled {
+		border-top: 1px solid var(--color-divider);
+	}
+	.stack-48 {
+		display: flex;
+		flex-direction: column;
+		gap: 48px;
+	}
+	.stack-56 {
+		display: flex;
+		flex-direction: column;
+		gap: 56px;
+	}
+	.self-start {
+		align-self: flex-start;
+	}
+
+	.split {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 48px;
+	}
+	.split-head {
+		flex: 1 1 320px;
+		min-width: 0;
+	}
+	.split-body {
+		flex: 2 1 560px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		font-size: 17px;
+	}
+	.jam-title {
+		/* 「八戸クリエイターズクラブが」が1行に収まる大きさ */
+		font-size: clamp(24px, 2.3vw, 30px);
+		line-height: 1.45;
+	}
+
+	.history {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 16px;
+	}
+	.history li {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		padding: 24px 28px;
+		background: #ffffff;
+		border-radius: var(--radius);
+	}
+	.history .history-now {
+		border: 2px solid var(--color-red-accent);
+	}
+	.history-when {
+		font-family: var(--font-latin);
+		font-weight: 700;
+		font-size: 22px;
+	}
+	.history-when--ja {
+		font-family: var(--font-heading);
+		font-weight: 900;
+		color: var(--color-red-text);
+	}
+	.history-what {
+		font-size: 16px;
+		color: var(--color-muted);
+	}
+
+	.row-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 16px;
+	}
+
+	.event-cards {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 20px;
+	}
+	.event-card {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		height: 100%;
+		padding: 28px;
+		background: #ffffff;
+		border: 1px solid var(--color-divider);
+		border-radius: var(--radius);
+		color: var(--color-ink);
+		text-decoration: none;
+	}
+	.event-card-top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px;
+	}
+	.event-card-date {
+		font-family: var(--font-latin);
+		font-weight: 700;
+		font-size: 22px;
+	}
+	.event-card-title {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 21px;
+		line-height: 1.5;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.25em;
+	}
+	.event-card:hover .event-card-title {
+		text-decoration-thickness: 3px;
+	}
+	.event-card-desc {
+		font-size: 16px;
+		color: var(--color-muted);
+	}
+	.event-card-meta {
+		margin-top: auto;
+		font-size: 16px;
+		color: var(--color-muted);
+	}
+
+	.consult-wrap {
+		padding-bottom: var(--section-y);
+	}
+	.consult {
+		background: var(--color-primary);
+		border-radius: var(--radius-lg);
+		padding: 64px 56px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 32px;
+	}
+	.consult-text {
+		flex: 1 1 480px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+	.consult-text .eyebrow {
+		margin: 0;
+	}
+	.consult-title {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 32px;
+		line-height: 1.45;
+	}
+	.consult .pill {
+		padding: 0 36px;
+	}
+
+	@media (max-width: 767px) {
+		.hero {
+			min-height: 373px;
+			padding-top: calc(var(--header-h) + 32px);
+			padding-bottom: 44px;
+		}
+		.hero-logo {
+			padding: 12px 16px;
+			background: var(--color-red);
+			border-radius: 10px;
+		}
+		.hero-logo img {
+			width: 220px;
+		}
+		.about-inner {
+			gap: 32px;
+		}
+		.about-title {
+			font-size: 26px;
+		}
+		.about-body {
+			gap: 14px;
+		}
+		.about-lead {
+			font-size: 20px;
+			line-height: 1.65;
+		}
+		.about-text {
+			font-size: 16px;
+		}
+		.stack-48,
+		.stack-56 {
+			gap: 28px;
+		}
+		.split {
+			gap: 20px;
+		}
+		.split-body {
+			font-size: 16px;
+			gap: 16px;
+		}
+		.jam-title {
+			font-size: 24px;
+			line-height: 1.5;
+		}
+		.history {
+			grid-template-columns: 1fr;
+			gap: 10px;
+		}
+		.history li {
+			gap: 2px;
+			padding: 16px 20px;
+			border-radius: 12px;
+		}
+		.history-when {
+			font-size: 18px;
+		}
+		.row-head {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		.row-head .text-link {
+			order: 1;
+		}
+		.event-cards {
+			grid-template-columns: 1fr;
+			gap: 14px;
+		}
+		.event-card {
+			gap: 10px;
+			padding: 22px 20px;
+		}
+		.event-card-date {
+			font-size: 18px;
+		}
+		.event-card-title {
+			font-size: 18px;
+		}
+		.consult {
+			flex-direction: column;
+			align-items: stretch;
+			padding: 36px 24px;
+			border-radius: 16px;
+			gap: 24px;
+		}
+		.consult-text {
+			flex-basis: auto;
+		}
+		.consult-title {
+			font-size: 22px;
+			line-height: 1.5;
+		}
+		.consult .pill {
+			min-height: 52px;
+		}
+	}
+</style>

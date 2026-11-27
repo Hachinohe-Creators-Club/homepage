@@ -1,0 +1,56 @@
+---
+/**
+ * イベント本文ブロックの描画。
+ * 申込ブロックに受付状況と申込URLを渡すため、Blocks ではなくここで振り分けています。
+ * 新しいブロック型を seed に足したら、ここにも追加してください。
+ */
+import TextBlock from "./TextBlock.astro";
+import CalloutBlock from "./CalloutBlock.astro";
+import PeopleBlock from "./PeopleBlock.astro";
+import TableBlock from "./TableBlock.astro";
+import ImageBlock from "./ImageBlock.astro";
+import ApplyBlock from "./ApplyBlock.astro";
+import LinksBlock from "./LinksBlock.astro";
+import type { Reception } from "../../lib/events";
+
+interface BlockValue {
+	_type: string;
+	_key: string;
+	_version?: number;
+	[key: string]: unknown;
+}
+interface Props {
+	value?: readonly BlockValue[] | null;
+	reception: Reception;
+	applyUrl?: string | null;
+}
+
+const { value, reception, applyUrl } = Astro.props;
+const blocks = Array.isArray(value) ? value : [];
+const simple: Record<string, (props: { value: never }) => unknown> = {
+	text: TextBlock,
+	callout: CalloutBlock,
+	people: PeopleBlock,
+	table: TableBlock,
+	image: ImageBlock,
+	links: LinksBlock,
+};
+---
+
+{
+	blocks.map((block) => {
+		if (block._type === "apply") {
+			return <ApplyBlock value={block as never} reception={reception} applyUrl={applyUrl} />;
+		}
+		const Component = simple[block._type];
+		if (Component) return <Component value={block as never} />;
+		if (import.meta.env.DEV) {
+			return (
+				<p role="alert" data-missing-block={block._type}>
+					ブロック「{block._type}」の表示部品がありません（EventBlocks.astro に追加してください）
+				</p>
+			);
+		}
+		return null;
+	})
+}

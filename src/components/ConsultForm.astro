@@ -1,0 +1,122 @@
+---
+/**
+ * 相談フォーム（見た目のみ）
+ *
+ * TODO: 送信先が決まっていません。Formspree などの外部サービスや、
+ * Astro の API ルートで送る場合は、form の action と method を設定し、
+ * 送信ボタンの type を "submit" にしてください。
+ */
+interface Props {
+	labelledby: string;
+}
+const { labelledby } = Astro.props;
+---
+
+<form class="consult-form" aria-labelledby={labelledby}>
+	<div class="grid-2">
+		<div class="field">
+			<label for="f-name">お名前 <span class="req">必須</span></label>
+			<input id="f-name" name="name" type="text" autocomplete="name" required />
+		</div>
+		<div class="field">
+			<label for="f-org">会社・団体名</label>
+			<input id="f-org" name="organization" type="text" autocomplete="organization" />
+		</div>
+	</div>
+	<div class="field">
+		<label for="f-mail">メールアドレス <span class="req">必須</span></label>
+		<input id="f-mail" name="email" type="email" autocomplete="email" required />
+	</div>
+	<div class="field">
+		<label for="f-kind">ご相談の種類</label>
+		<select id="f-kind" name="kind">
+			<option>クリエイターを紹介してほしい</option>
+			<option>イベント・講師の依頼</option>
+			<option>取材・その他</option>
+		</select>
+	</div>
+	<div class="field">
+		<label for="f-body">ご相談の内容 <span class="req">必須</span></label>
+		<textarea id="f-body" name="message" rows="6" required></textarea>
+	</div>
+	<div class="agree">
+		<input id="f-agree" name="agree" type="checkbox" required />
+		<label for="f-agree"><a href="/privacy">プライバシーポリシー</a>に同意する</label>
+	</div>
+	<button type="button" class="pill pill--solid submit">送信する</button>
+</form>
+
+<style>
+	.consult-form {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+	.grid-2 {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 20px;
+	}
+	.field {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+	label {
+		font-size: 16px;
+		font-weight: 700;
+	}
+	.req {
+		color: var(--color-red-text);
+	}
+	input[type="text"],
+	input[type="email"],
+	select,
+	textarea {
+		min-height: 48px;
+		padding: 0 14px;
+		border: 1.5px solid var(--color-field-border);
+		border-radius: 10px;
+		background: #ffffff;
+		color: var(--color-ink);
+		font: inherit;
+		font-size: 16px;
+	}
+	textarea {
+		padding: 12px 14px;
+		resize: vertical;
+	}
+	.agree {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 44px;
+	}
+	.agree input {
+		width: 22px;
+		height: 22px;
+		margin: 0;
+		accent-color: var(--color-primary);
+	}
+	.agree label {
+		font-weight: 400;
+	}
+	.agree a {
+		color: var(--color-red-text);
+		font-weight: 700;
+	}
+	.submit {
+		align-self: flex-start;
+		padding: 0 40px;
+		border: none;
+		font: inherit;
+		font-weight: 700;
+		font-size: 16px;
+		cursor: pointer;
+	}
+	@media (max-width: 767px) {
+		.submit {
+			align-self: stretch;
+		}
+	}
+</style>

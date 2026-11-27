@@ -1,0 +1,45 @@
+---
+import ApplyButton from "../ApplyButton.astro";
+import type { Reception } from "../../lib/events";
+
+interface Props {
+	value: { heading?: string; text?: string };
+	reception: Reception;
+	applyUrl?: string | null;
+}
+const { value, reception, applyUrl } = Astro.props;
+---
+
+<section id="apply" class="apply">
+	{value.heading && <h2 class="block-heading">{value.heading}</h2>}
+	{value.text && <p class="text">{value.text}</p>}
+	<div class="button">
+		<ApplyButton reception={reception} href={applyUrl} />
+	</div>
+</section>
+
+<style>
+	.apply {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		background: var(--color-pale);
+		border-radius: var(--radius-lg);
+		padding: 36px 40px;
+	}
+	.text {
+		white-space: pre-line;
+	}
+	.button {
+		max-width: 360px;
+	}
+	@media (max-width: 767px) {
+		.apply {
+			padding: 24px 20px;
+			border-radius: 16px;
+		}
+		.button {
+			max-width: none;
+		}
+	}
+</style>

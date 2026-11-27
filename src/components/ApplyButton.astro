@@ -1,0 +1,39 @@
+---
+import { ctaLabel, type Reception } from "../lib/events";
+
+interface Props {
+	reception: Reception;
+	href?: string | null;
+}
+const { reception, href } = Astro.props;
+const label = ctaLabel(reception);
+const open = reception === "受付中";
+---
+
+{
+	open && href ? (
+		<a href={href} class="pill pill--solid apply-button">
+			{label}
+		</a>
+	) : open ? (
+		<p class="apply-note">申込方法は準備中です。</p>
+	) : (
+		<p class="pill pill--disabled apply-button">{label}</p>
+	)
+}
+
+<style>
+	.apply-button {
+		display: flex;
+		width: 100%;
+		padding: 8px 16px;
+		text-align: center;
+	}
+	p.apply-button {
+		margin: 0;
+	}
+	.apply-note {
+		font-weight: 700;
+		color: var(--color-muted);
+	}
+</style>

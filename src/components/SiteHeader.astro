@@ -1,0 +1,249 @@
+---
+import { isCurrent, loadMenu } from "../lib/menu";
+
+interface Props {
+	/**
+	 * overlay: 赤い背景の上で透明。スクロールすると赤い帯になる（トップ）
+	 * solid: 常に赤い帯
+	 * glass: 赤い見出しの上で薄く透ける赤（当会について）
+	 */
+	variant?: "overlay" | "solid" | "glass";
+}
+
+const { variant = "solid" } = Astro.props;
+const items = await loadMenu("primary", Astro);
+const pathname = Astro.url.pathname;
+---
+
+<header class:list={["site-header", "on-red", `site-header--${variant}`]} data-site-header>
+	<div class="bar">
+		<a href="/" class="brand">
+			<span class="brand-ja">八戸クリエイターズクラブ</span>
+			<span class="brand-en" lang="en">HACHINOHE CREATORS CLUB</span>
+		</a>
+		<button
+			type="button"
+			class="menu-button"
+			aria-expanded="false"
+			aria-controls="global-nav"
+			data-menu-button
+		>
+			<svg class="icon-open" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7 H20 M4 12 H20 M4 17 H20"></path></svg>
+			<svg class="icon-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg>
+			<span class="visually-hidden" data-menu-label>メニューを開く</span>
+		</button>
+		<nav id="global-nav" class="nav" aria-label="グローバルナビゲーション" data-open="false">
+			<ul>
+				{
+					items.map((item) => (
+						<li>
+							<a
+								href={item.url}
+								target={item.target ?? undefined}
+								rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+								aria-current={isCurrent(item.url, pathname) ? "page" : undefined}
+							>
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 30;
+		border-bottom: 1px solid var(--color-divider-header);
+		transition: background-color 0.25s ease;
+	}
+	/* デザインどおりの半透明＋ぼかし */
+	.site-header--solid {
+		background: rgba(195, 13, 35, 0.85);
+		backdrop-filter: blur(14px) saturate(160%);
+		-webkit-backdrop-filter: blur(14px) saturate(160%);
+	}
+	/* 当会について：赤い見出しの上で薄く透ける */
+	.site-header--glass {
+		background: rgba(195, 13, 35, 0.45);
+		backdrop-filter: blur(14px) saturate(160%);
+		-webkit-backdrop-filter: blur(14px) saturate(160%);
+	}
+	.site-header--overlay {
+		background: transparent;
+		border-bottom-color: transparent;
+	}
+	.site-header--overlay.is-scrolled {
+		background: rgba(255, 255, 255, 0.14);
+		backdrop-filter: blur(14px) saturate(160%);
+		-webkit-backdrop-filter: blur(14px) saturate(160%);
+		border-bottom-color: rgba(255, 255, 255, 0.3);
+	}
+	/* スマホでメニューを開いている間は、メニューと同じ赤で塗る */
+	.site-header--overlay:has(.nav[data-open="true"]) {
+		background: var(--color-red);
+		border-bottom-color: var(--color-divider-header);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.site-header {
+			transition: none;
+		}
+	}
+
+	.bar {
+		position: relative;
+		max-width: var(--wide);
+		margin: 0 auto;
+		padding: 20px var(--gutter);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+	}
+	.brand {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.3;
+		text-decoration: none;
+		color: var(--color-on-red);
+	}
+	.brand:hover .brand-ja {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+	}
+	.brand-ja {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 17px;
+	}
+	.brand-en {
+		font-family: var(--font-latin);
+		font-size: 14px;
+		letter-spacing: 0.14em;
+		color: var(--color-on-red-sub);
+	}
+
+	.nav ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 28px;
+		font-size: 16px;
+		font-weight: 700;
+	}
+	.nav a {
+		color: var(--color-on-red);
+	}
+	.nav a[aria-current="page"] {
+		text-decoration-thickness: 3px;
+		text-underline-offset: 6px;
+	}
+
+	.menu-button {
+		display: none;
+		width: 48px;
+		height: 48px;
+		align-items: center;
+		justify-content: center;
+		margin: -6px -8px -6px 0;
+		background: transparent;
+		border: none;
+		color: var(--color-on-red);
+		cursor: pointer;
+	}
+	.menu-button .icon-close {
+		display: none;
+	}
+	.menu-button[aria-expanded="true"] .icon-open {
+		display: none;
+	}
+	.menu-button[aria-expanded="true"] .icon-close {
+		display: block;
+	}
+
+	@media (max-width: 767px) {
+		.bar {
+			padding-top: 14px;
+			padding-bottom: 14px;
+			flex-wrap: nowrap;
+		}
+		.brand-ja {
+			font-size: 16px;
+		}
+		.menu-button {
+			display: flex;
+		}
+		.nav {
+			position: absolute;
+			top: 100%;
+			left: 0;
+			right: 0;
+			background: var(--color-red);
+			padding: 8px var(--gutter) 32px;
+			box-shadow: 0 12px 32px rgba(42, 30, 30, 0.35);
+			border-top: 1px solid var(--color-divider-on-red);
+		}
+		.nav[data-open="false"] {
+			display: none;
+		}
+		.nav ul {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+		}
+		.nav a {
+			display: flex;
+			align-items: center;
+			min-height: 56px;
+			border-bottom: 1px solid var(--color-divider-on-red);
+			font-family: var(--font-heading);
+			font-size: 20px;
+		}
+	}
+</style>
+
+<script>
+	for (const header of document.querySelectorAll<HTMLElement>("[data-site-header]")) {
+		const button = header.querySelector<HTMLButtonElement>("[data-menu-button]");
+		const label = header.querySelector<HTMLElement>("[data-menu-label]");
+		const nav = header.querySelector<HTMLElement>("#global-nav");
+		if (!button || !label || !nav) continue;
+
+		const setOpen = (open: boolean) => {
+			button.setAttribute("aria-expanded", String(open));
+			label.textContent = open ? "メニューを閉じる" : "メニューを開く";
+			nav.dataset.open = String(open);
+		};
+
+		button.addEventListener("click", () => {
+			setOpen(button.getAttribute("aria-expanded") !== "true");
+		});
+		// 同じページ内のリンク（#members など）を選んだらメニューを閉じる
+		nav.addEventListener("click", (event) => {
+			if ((event.target as HTMLElement).closest("a")) setOpen(false);
+		});
+		header.addEventListener("keydown", (event) => {
+			if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+				setOpen(false);
+				button.focus();
+			}
+		});
+		matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
+			if (e.matches) setOpen(false);
+		});
+
+		if (header.classList.contains("site-header--overlay")) {
+			const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+			window.addEventListener("scroll", onScroll, { passive: true });
+			onScroll();
+		}
+	}
+</script>

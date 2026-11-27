@@ -1,0 +1,555 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "八戸クリエイターズクラブ",
+		"description": "八戸クリエイターズクラブ 公開サイト（イベント・メンバー・固定ページ）",
+		"author": "Hachinohe Creators Club"
+	},
+	"settings": {
+		"title": "八戸クリエイターズクラブ",
+		"tagline": "八戸圏域を中心に活動するクリエイター集団です。",
+		"timezone": "Asia/Tokyo"
+	},
+	"blockTypes": [
+		{
+			"slug": "text",
+			"label": "テキスト",
+			"description": "見出しと本文",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "heading", "label": "見出し", "type": "string" },
+						{ "slug": "body", "label": "本文", "type": "portableText" }
+					]
+				}
+			]
+		},
+		{
+			"slug": "callout",
+			"label": "お知らせ",
+			"description": "短い注意書き",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [{ "slug": "text", "label": "本文", "type": "text", "required": true }]
+				}
+			]
+		},
+		{
+			"slug": "people",
+			"label": "人物",
+			"description": "講師・ゲストなど（複数人）",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "heading", "label": "見出し", "type": "string" },
+						{
+							"slug": "people",
+							"label": "人物",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{ "slug": "role", "label": "役割", "type": "string" },
+									{ "slug": "name", "label": "名前", "type": "string", "required": true },
+									{ "slug": "org", "label": "所属", "type": "string" },
+									{ "slug": "bio", "label": "紹介文", "type": "text" },
+									{ "slug": "photo", "label": "写真", "type": "image" },
+									{ "slug": "url", "label": "リンクURL", "type": "url" },
+									{ "slug": "url_label", "label": "リンクの文言", "type": "string" }
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "table",
+			"label": "表",
+			"description": "項目名と内容の行（開催概要など）",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "heading", "label": "見出し", "type": "string" },
+						{
+							"slug": "rows",
+							"label": "行",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{ "slug": "label", "label": "項目名", "type": "string", "required": true },
+									{ "slug": "value", "label": "内容", "type": "text", "required": true }
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "image",
+			"label": "画像",
+			"description": "画像・代替テキスト・キャプション",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "image", "label": "画像（代替テキストも入れてください）", "type": "image", "required": true },
+						{ "slug": "caption", "label": "キャプション", "type": "string" }
+					]
+				}
+			]
+		},
+		{
+			"slug": "apply",
+			"label": "申込",
+			"description": "見出し・説明・ボタン（受付状況で文言と可否が自動で切り替わる）",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "heading", "label": "見出し", "type": "string" },
+						{ "slug": "text", "label": "説明", "type": "text" }
+					]
+				}
+			]
+		},
+		{
+			"slug": "links",
+			"label": "リンク集",
+			"description": "ラベルとURL（複数）",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "heading", "label": "見出し", "type": "string" },
+						{
+							"slug": "links",
+							"label": "リンク",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{ "slug": "label", "label": "ラベル", "type": "string", "required": true },
+									{ "slug": "url", "label": "URL", "type": "url", "required": true }
+								]
+							}
+						}
+					]
+				}
+			]
+		}
+	],
+	"collections": [
+		{
+			"slug": "events",
+			"label": "イベント",
+			"labelSingular": "イベント",
+			"urlPattern": "/events/{slug}",
+			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"sortOrder": 1,
+			"dateField": "event_date",
+			"fields": [
+				{ "slug": "title", "label": "タイトル", "type": "string", "required": true, "searchable": true },
+				{ "slug": "series", "label": "シリーズ名・回数（例：CREATORS JAM Vol.21）", "type": "string" },
+				{ "slug": "kind", "label": "種別ラベル（例：ジャム）", "type": "string" },
+				{ "slug": "lead", "label": "リード文", "type": "text", "searchable": true },
+				{
+					"slug": "reception",
+					"label": "受付状況",
+					"type": "select",
+					"required": true,
+					"defaultValue": "受付中",
+					"validation": { "options": ["受付中", "締切", "終了"] }
+				},
+				{ "slug": "event_date", "label": "開催日", "type": "datetime", "required": true },
+				{ "slug": "date_undecided", "label": "日にちが未定（年月だけ表示）", "type": "boolean" },
+				{ "slug": "time_text", "label": "時間（例：14:00〜）", "type": "string" },
+				{ "slug": "place", "label": "会場", "type": "string" },
+				{ "slug": "fee", "label": "参加費（例：3,000円／無料）", "type": "string" },
+				{ "slug": "main_image", "label": "メイン画像", "type": "image" },
+				{ "slug": "apply_url", "label": "申込URL", "type": "url" },
+				{
+					"slug": "body",
+					"label": "本文ブロック",
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": ["text", "callout", "people", "table", "image", "apply", "links"],
+						"maxItems": 40
+					}
+				}
+			]
+		},
+		{
+			"slug": "members",
+			"label": "メンバー",
+			"labelSingular": "メンバー",
+			"routable": false,
+			"supports": ["drafts", "revisions"],
+			"sortOrder": 2,
+			"titleField": "name",
+			"fields": [
+				{ "slug": "name", "label": "名前", "type": "string", "required": true, "searchable": true },
+				{ "slug": "kana", "label": "よみ（並び順に使います）", "type": "string", "required": true },
+				{ "slug": "post", "label": "役職（例：代表）", "type": "string" },
+				{ "slug": "job", "label": "職種", "type": "string" },
+				{ "slug": "area", "label": "活動エリア", "type": "string" },
+				{ "slug": "photo", "label": "プロフィール画像", "type": "image" },
+				{
+					"slug": "links",
+					"label": "リンク",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{ "slug": "label", "label": "ラベル", "type": "string", "required": true },
+							{ "slug": "url", "label": "URL", "type": "url", "required": true }
+						]
+					}
+				}
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "固定ページ",
+			"labelSingular": "固定ページ",
+			"urlPattern": "/{slug}",
+			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"sortOrder": 3,
+			"fields": [
+				{ "slug": "title", "label": "タイトル", "type": "string", "required": true, "searchable": true },
+				{ "slug": "eyebrow", "label": "英字ラベル（例：NEWS）", "type": "string" },
+				{ "slug": "content", "label": "本文", "type": "portableText", "searchable": true }
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "グローバルナビゲーション",
+			"items": [
+				{ "type": "custom", "label": "当会について", "url": "/about" },
+				{ "type": "custom", "label": "メンバー", "url": "/#members" },
+				{ "type": "custom", "label": "イベント", "url": "/events" },
+				{ "type": "custom", "label": "相談する", "url": "/about#consult" }
+			]
+		},
+		{
+			"name": "footer",
+			"label": "フッターナビゲーション",
+			"items": [
+				{ "type": "custom", "label": "トップ", "url": "/" },
+				{ "type": "custom", "label": "当会について", "url": "/about" },
+				{ "type": "custom", "label": "メンバー", "url": "/#members" },
+				{ "type": "custom", "label": "イベント", "url": "/events" },
+				{ "type": "custom", "label": "相談する", "url": "/about#consult" },
+				{ "type": "custom", "label": "プライバシーポリシー", "url": "/privacy" },
+				{ "type": "custom", "label": "会員ログイン", "url": "#member-login" }
+			]
+		}
+	],
+	"content": {
+		"events": [
+			{
+				"id": "event-jam-vol21",
+				"slug": "creators-jam-vol21",
+				"status": "published",
+				"data": {
+					"title": "理系クリエイターのためのデザイン入門",
+					"series": "CREATORS JAM Vol.21",
+					"kind": "ジャム",
+					"lead": "センスや感覚に頼らず、デザインを理屈で読み解くための講座です。",
+					"reception": "終了",
+					"event_date": "2026-08-28T14:00:00+09:00",
+					"time_text": "14:00〜",
+					"place": "風笑堂＋オンライン",
+					"fee": "3,000円",
+					"body": [
+						{
+							"_type": "text",
+							"_version": 1,
+							"_key": "about",
+							"heading": "どんな講座？",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "p1",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s1",
+											"text": "デザインを習ったことがなくても、よいデザインを選べるのはなぜか。伝わるレイアウトと見づらいチラシは、どこが違うのか。色や文字を選ぶときの基準を、論理の側から解きほぐします。"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "p2",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "s2",
+											"text": "「感覚でつくるのは苦手」と感じているエンジニアやデータ職の人にも、手を動かすデザイナーにもおすすめです。"
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "callout",
+							"_version": 1,
+							"_key": "notice",
+							"text": "会場とオンラインのハイブリッド開催です。参加者には、1か月視聴できるアーカイブ動画をお送りします。"
+						},
+						{
+							"_type": "people",
+							"_version": 1,
+							"_key": "speakers",
+							"heading": "講師",
+							"people": [
+								{
+									"role": "講師",
+									"name": "佐々木 遊",
+									"org": "asobis",
+									"bio": "八戸を拠点に、グラフィックデザイン、広告、ブックデザインなどを手がける。クリエイターズジャムの共同企画者。",
+									"url": "https://asobis.com/",
+									"url_label": "asobis"
+								}
+							]
+						},
+						{
+							"_type": "table",
+							"_version": 1,
+							"_key": "outline",
+							"heading": "開催概要",
+							"rows": [
+								{ "label": "日時", "value": "2026年8月28日（金）14:00〜" },
+								{ "label": "開催形式", "value": "会場（風笑堂）＋オンライン" },
+								{ "label": "参加費", "value": "3,000円（会場は当日現金またはPayPay、オンラインは申込後にご案内）" },
+								{ "label": "参加特典", "value": "アーカイブ動画（1か月視聴可）" },
+								{ "label": "会場", "value": "風笑堂（青森県八戸市下長二丁目3-23）" },
+								{ "label": "定員", "value": "会場 8名／オンライン 10名" },
+								{ "label": "持ち物", "value": "なし" }
+							]
+						},
+						{
+							"_type": "apply",
+							"_version": 1,
+							"_key": "apply",
+							"heading": "申し込み方法",
+							"text": "[申込方法：申込フォームまたは外部サービスのURLを入れる]"
+						},
+						{
+							"_type": "links",
+							"_version": 1,
+							"_key": "related",
+							"heading": "関連リンク",
+							"links": [
+								{ "label": "これまでの開催記録（風笑堂）", "url": "https://kazewaraudo.net/creatorsjam/" }
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "event-jam-2027-01",
+				"slug": "creators-jam-2027-01",
+				"status": "published",
+				"data": {
+					"title": "クリエイターズジャム [テーマ]",
+					"kind": "ジャム",
+					"lead": "[概要：テーマとゲストが決まり次第掲載します]",
+					"reception": "受付中",
+					"event_date": "2027-01-01T00:00:00+09:00",
+					"date_undecided": true,
+					"place": "[会場]",
+					"fee": "2,000円"
+				}
+			},
+			{
+				"id": "event-jam-2027-02",
+				"slug": "creators-jam-2027-02",
+				"status": "published",
+				"data": {
+					"title": "クリエイターズジャム [テーマ]",
+					"kind": "ジャム",
+					"lead": "[概要：テーマとゲストが決まり次第掲載します]",
+					"reception": "受付中",
+					"event_date": "2027-02-01T00:00:00+09:00",
+					"date_undecided": true
+				}
+			},
+			{
+				"id": "event-jam-2027-03",
+				"slug": "creators-jam-2027-03",
+				"status": "published",
+				"data": {
+					"title": "クリエイターズジャム [テーマ]",
+					"kind": "ジャム",
+					"lead": "[概要：テーマとゲストが決まり次第掲載します]",
+					"reception": "受付中",
+					"event_date": "2027-03-01T00:00:00+09:00",
+					"date_undecided": true
+				}
+			},
+			{
+				"id": "event-release",
+				"slug": "release-event",
+				"status": "published",
+				"data": {
+					"title": "八戸クリエイターズクラブ・ジャム リリースイベント",
+					"kind": "リリース",
+					"lead": "当会とクリエイターズジャムの活動を紹介し、地域とクリエイターの関わり方について語り合います。",
+					"reception": "受付中",
+					"event_date": "2027-04-01T00:00:00+09:00",
+					"date_undecided": true,
+					"place": "[会場]",
+					"fee": "無料"
+				}
+			},
+			{
+				"id": "event-yusui",
+				"slug": "yusui-mapping-party",
+				"status": "published",
+				"data": {
+					"title": "湧水マッピングパーティー",
+					"kind": "ジャム",
+					"lead": "地域の湧水を実際に巡って位置や特徴を調べ、地図に記録します。デジタル技術を地域で生かすシビックテックの実践です。",
+					"reception": "受付中",
+					"event_date": "2027-05-01T00:00:00+09:00",
+					"date_undecided": true,
+					"place": "[会場]",
+					"fee": "1,000円"
+				}
+			},
+			{
+				"id": "event-font-logo",
+				"slug": "font-logo-package-talk",
+				"status": "published",
+				"data": {
+					"title": "フォント・ロゴ・パッケージ語り会",
+					"lead": "身の回りのフォントやロゴ、パッケージを持ち寄り、気になった理由や見方を語り合います。",
+					"reception": "受付中",
+					"event_date": "2027-07-01T00:00:00+09:00",
+					"date_undecided": true
+				}
+			},
+			{
+				"id": "event-internet-rojinkai",
+				"slug": "internet-rojinkai",
+				"status": "published",
+				"data": {
+					"title": "インターネット老人会",
+					"lead": "かつてのWebサイトやネット広告を題材に、インターネット上のデザインや表現の移り変わりを振り返ります。",
+					"reception": "受付中",
+					"event_date": "2027-09-01T00:00:00+09:00",
+					"date_undecided": true
+				}
+			},
+			{
+				"id": "event-hackathon-eve",
+				"slug": "hachinohe-hackathon-eve",
+				"status": "published",
+				"data": {
+					"title": "八戸ハッカソン前夜祭",
+					"lead": "「八戸ハッカソン」に合わせて、テクノロジーやサービスデザインをテーマに学び、交流します。",
+					"reception": "受付中",
+					"event_date": "2027-10-01T00:00:00+09:00",
+					"date_undecided": true
+				}
+			},
+			{
+				"id": "event-joshikai",
+				"slug": "creators-joshikai",
+				"status": "published",
+				"data": {
+					"title": "クリエイターズ女子会",
+					"lead": "女性クリエイターが集まり、制作や仕事、キャリアについて率直に語り合います。",
+					"reception": "受付中",
+					"event_date": "2027-11-01T00:00:00+09:00",
+					"date_undecided": true
+				}
+			},
+			{
+				"id": "event-symposium",
+				"slug": "creators-symposium",
+				"status": "published",
+				"data": {
+					"title": "クリエイターズシンポジウム",
+					"lead": "アクセシビリティをテーマに、地域内外のクリエイターを招いて講演やトークを行います。",
+					"reception": "受付中",
+					"event_date": "2028-01-01T00:00:00+09:00",
+					"date_undecided": true
+				}
+			},
+			{
+				"id": "event-jam-vol20",
+				"slug": "creators-jam-vol20",
+				"status": "published",
+				"data": {
+					"title": "クリエイターズジャム Vol.20　クリエイティブ成仏会",
+					"reception": "終了",
+					"event_date": "2025-11-15T00:00:00+09:00"
+				}
+			},
+			{
+				"id": "event-jam-vol19",
+				"slug": "creators-jam-vol19",
+				"status": "published",
+				"data": {
+					"title": "クリエイターズジャム Vol.19　クリエイターのための生成AI基礎講座",
+					"lead": "講師：大山知希（crosAI）",
+					"reception": "終了",
+					"event_date": "2025-06-28T00:00:00+09:00"
+				}
+			},
+			{
+				"id": "event-session-1",
+				"slug": "session-1-artist-file-talk",
+				"status": "published",
+				"data": {
+					"title": "セッション#1　アーティストファイルトーク",
+					"lead": "八戸市美術館との共催",
+					"reception": "終了",
+					"event_date": "2025-03-23T00:00:00+09:00"
+				}
+			},
+			{
+				"id": "event-jam-vol18",
+				"slug": "creators-jam-vol18",
+				"status": "published",
+				"data": {
+					"title": "クリエイターズジャム Vol.18　地方で活きる クリエイターの見積もり講座",
+					"lead": "講師：佐々木遊（asobis）、蕨加奈子（合同会社浜と山と）",
+					"reception": "終了",
+					"event_date": "2025-01-31T00:00:00+09:00"
+				}
+			}
+		],
+		"members": [
+			{ "id": "member-warabi", "slug": "warabi", "status": "published", "data": { "name": "蕨 加奈子", "kana": "わらび", "post": "代表", "job": "Webディレクター" } },
+			{ "id": "member-sasaki", "slug": "sasaki", "status": "published", "data": { "name": "佐々木 遊", "kana": "ささき", "post": "副代表・会計", "job": "デザイナー" } },
+			{ "id": "member-shimosawa", "slug": "shimosawa", "status": "published", "data": { "name": "下沢 廉", "kana": "しもさわ", "post": "監事", "job": "エンジニア" } },
+			{ "id": "member-degai", "slug": "degai", "status": "published", "data": { "name": "出貝 智子", "kana": "でがい", "job": "デザイナー" } },
+			{ "id": "member-sukekawa", "slug": "sukekawa", "status": "published", "data": { "name": "助川 友太", "kana": "すけかわ", "job": "エンジニア" } },
+			{ "id": "member-tsugawa", "slug": "tsugawa", "status": "published", "data": { "name": "津川 佳大", "kana": "つがわ", "job": "データサイエンティスト" } },
+			{ "id": "member-ogasawara", "slug": "ogasawara", "status": "published", "data": { "name": "小笠原 幸一", "kana": "おがさわら", "job": "Webディレクター／Webクリエイター" } },
+			{ "id": "member-nishimura", "slug": "nishimura", "status": "published", "data": { "name": "西村 裕子", "kana": "にしむら", "job": "デザイナー" } },
+			{ "id": "member-mukai", "slug": "mukai", "status": "published", "data": { "name": "向井 誠仁", "kana": "むかい", "job": "ITコンサルタント" } },
+			{ "id": "member-kazama", "slug": "kazama", "status": "published", "data": { "name": "風間 一恵", "kana": "かざま", "job": "ライター／地域コーディネーター" } },
+			{ "id": "member-koyahata", "slug": "koyahata", "status": "published", "data": { "name": "小屋畑 由佳", "kana": "こやはた", "job": "デザイナー" } },
+			{ "id": "member-tsuruta", "slug": "tsuruta", "status": "published", "data": { "name": "鶴田 直樹", "kana": "つるた", "job": "マーケター／企画／ディレクター" } }
+		]
+	}
+}

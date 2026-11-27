@@ -1,0 +1,44 @@
+---
+interface Props {
+	value: { text?: string };
+}
+const { value } = Astro.props;
+---
+
+{
+	value.text && (
+		<aside class="callout" aria-label="お知らせ">
+			<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<circle cx="12" cy="12" r="9" />
+				<path d="M12 8 V13" />
+				<path d="M12 16.5 V16.6" />
+			</svg>
+			<p>{value.text}</p>
+		</aside>
+	)
+}
+
+<style>
+	.callout {
+		display: flex;
+		gap: 14px;
+		align-items: flex-start;
+		background: var(--color-pale);
+		border-radius: var(--radius);
+		padding: 20px 24px;
+	}
+	svg {
+		flex: none;
+		margin-top: 3px;
+		color: var(--color-red-text);
+	}
+	p {
+		white-space: pre-line;
+	}
+	@media (max-width: 767px) {
+		.callout {
+			padding: 16px 18px;
+			border-radius: 12px;
+		}
+	}
+</style>

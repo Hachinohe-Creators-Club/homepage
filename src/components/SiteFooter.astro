@@ -1,0 +1,104 @@
+---
+import { loadMenu } from "../lib/menu";
+
+const items = await loadMenu("footer", Astro);
+---
+
+<footer class="site-footer">
+	<div class="frame inner">
+		<div class="top">
+			<div class="identity">
+				<span class="name">八戸クリエイターズクラブ</span>
+				<span class="en" lang="en">HACHINOHE CREATORS CLUB</span>
+				<span class="address">青森県八戸市下長二丁目3-23</span>
+			</div>
+			<nav aria-label="フッターナビゲーション">
+				<ul>
+					{
+						items.map((item) => (
+							<li>
+								<a
+									href={item.url}
+									target={item.target ?? undefined}
+									rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+								>
+									{item.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+		</div>
+		<p class="copy" lang="en">© Hachinohe Creators Club</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		border-top: 1px solid var(--color-divider);
+		background: var(--color-bg);
+	}
+	.inner {
+		padding-top: 56px;
+		padding-bottom: 32px;
+		display: flex;
+		flex-direction: column;
+		gap: 36px;
+	}
+	.top {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 32px;
+	}
+	.identity {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+	.name {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 18px;
+		color: var(--color-red-text);
+	}
+	.en {
+		font-family: var(--font-latin);
+		font-size: 14px;
+		letter-spacing: 0.14em;
+		color: var(--color-muted);
+	}
+	.address {
+		font-size: 16px;
+		color: var(--color-muted);
+	}
+	nav ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-content: flex-start;
+		gap: 12px 28px;
+		font-size: 16px;
+		font-weight: 700;
+	}
+	.copy {
+		font-size: 16px;
+		color: var(--color-muted);
+		border-top: 1px solid var(--color-divider);
+		padding-top: 20px;
+	}
+	@media (max-width: 767px) {
+		nav ul {
+			flex-direction: column;
+			gap: 4px;
+		}
+		nav a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+		}
+	}
+</style>

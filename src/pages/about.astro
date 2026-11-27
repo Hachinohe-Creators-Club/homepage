@@ -1,0 +1,407 @@
+---
+import Base from "../layouts/Base.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import ConsultForm from "../components/ConsultForm.astro";
+
+// 見出しの背景の模様（デザインどおり 12 列 × 3 段）
+const kinds = ["circle", "square", "tri", "plus"] as const;
+const shapes = Array.from({ length: 36 }, (_, i) => kinds[(i + Math.floor(i / 12)) % 4]);
+---
+
+<Base title="当会について" mincho>
+	<div class="on-red about-hero">
+		<div class="shapes" role="img" aria-label="丸・四角・三角・十字の線画を淡く並べた模様">
+			{
+				shapes.map((kind) => (
+					<span>
+						<svg width="56" height="56" viewBox="0 0 72 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							{kind === "circle" && <circle cx="36" cy="36" r="26" />}
+							{kind === "square" && <rect x="12" y="12" width="48" height="48" />}
+							{kind === "tri" && <path d="M36 10 L62 58 L10 58 Z" />}
+							{kind === "plus" && <path d="M36 14 V58 M14 36 H58" />}
+						</svg>
+					</span>
+				))
+			}
+		</div>
+		<SiteHeader variant="glass" />
+		<div class="frame page-head">
+			<p class="eyebrow" lang="en">ABOUT</p>
+			<h1 class="about-h1">八戸クリエイターズクラブ<br />について</h1>
+		</div>
+	</div>
+
+	<main id="main">
+		<section class="statement" aria-labelledby="statement-title">
+			<div class="statement-inner">
+				<h2 id="statement-title" class="eyebrow" lang="en">STATEMENT</h2>
+				<p class="statement-catch">この地域を愛する人へ。</p>
+				<div class="statement-body">
+					<p>私たちは、クリエイティブという名の愛で、<br />地域のくらしを楽しくしていきます。</p>
+					<p>クリエイティブとは、日常にある可能性を見つけ出すこと。<br />そして、いつもの風景に、ほんの少しの驚きを忍ばせること。</p>
+					<p>看板の文字ひとつにも、ディスプレイの1ピクセルにも、<br />プロフェッショナルとしての愛と品質を込めていきます。</p>
+				</div>
+				<div class="statement-end">
+					<p>私たちのクリエイティブで、くらしを楽しくする。</p>
+					<p class="accent">それは、日常を諦めることへの美しい抵抗なんです。</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="vision on-red" aria-labelledby="vision-title">
+			<div class="frame vision-inner">
+				<div class="vision-head">
+					<h2 id="vision-title" class="eyebrow" lang="en">VISION</h2>
+					<p class="vision-catch">私たちのクリエイティブで<br />くらしを楽しくする</p>
+				</div>
+				<p class="vision-text">
+					日常にある可能性を見つけ出し、いつもの風景にほんの少しの驚きを忍ばせる。デザイン、Web、写真、映像、ことば。それぞれの職能を持ち寄って、八戸圏域のくらしを楽しくしていくことが、私たちの目指す姿です。
+				</p>
+			</div>
+		</section>
+
+		<section class="mission" aria-labelledby="mission-title">
+			<div class="frame split">
+				<div class="split-head">
+					<p id="mission-title" class="eyebrow" lang="en">MISSION</p>
+					<p class="mission-catch">プロとして</p>
+				</div>
+				<ol class="mission-list" aria-labelledby="mission-title">
+					<li>
+						<span class="num" lang="en">01</span>
+						<div>
+							<h2>課題に、真摯にクリエイティブに向き合い続ける</h2>
+							<p>地域でくらす人々の想いと真摯に向き合い、看板の文字ひとつ、ディスプレイの1ピクセルにも、プロとしての愛と品質を込めてつくり続けます。</p>
+						</div>
+					</li>
+					<li>
+						<span class="num" lang="en">02</span>
+						<div>
+							<h2>クリエイティブの道しるべになる</h2>
+							<p>勉強会やクリエイターズジャムを通じて知識と経験を分かち合い、地域でつくる人や、クリエイティブを頼りたい人が次の一歩を踏み出せるようにします。</p>
+						</div>
+					</li>
+				</ol>
+			</div>
+		</section>
+
+		<section class="outline" aria-labelledby="outline-title">
+			<div class="frame split">
+				<div class="split-head">
+					<p class="eyebrow" lang="en">OUTLINE</p>
+					<h2 id="outline-title" class="sub-title">団体概要</h2>
+				</div>
+				<dl class="kv outline-table">
+					<dt>名称</dt>
+					<dd>八戸クリエイターズクラブ</dd>
+					<dt>設立</dt>
+					<dd>2026年7月22日</dd>
+					<dt>所在地</dt>
+					<dd>青森県八戸市下長二丁目3-23</dd>
+					<dt>代表</dt>
+					<dd>蕨 加奈子</dd>
+					<dt>会員数</dt>
+					<dd>12名（2026年10月時点）</dd>
+					<dt>活動</dt>
+					<dd>研修会・勉強会（クリエイターズジャム）の開催、展示会の開催、関係機関との交流</dd>
+				</dl>
+			</div>
+		</section>
+
+		<section id="consult" class="consult" aria-labelledby="consult-title">
+			<div class="frame split">
+				<div class="split-head consult-head">
+					<p class="eyebrow" lang="en">CONSULT</p>
+					<h2 id="consult-title" class="sub-title">相談フォーム</h2>
+					<p class="consult-note">
+						ご相談の内容に合う会員をご紹介します。当会は窓口として紹介までを行い、お仕事は会員と直接ご相談いただきます。返信まで[__]営業日ほどお待ちください。
+					</p>
+				</div>
+				<div class="split-body">
+					<ConsultForm labelledby="consult-title" />
+				</div>
+			</div>
+		</section>
+	</main>
+</Base>
+
+<style>
+	.about-hero {
+		position: relative;
+		overflow: hidden;
+	}
+	.shapes {
+		position: absolute;
+		inset: -20px;
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		align-items: center;
+		justify-items: center;
+		gap: 24px;
+		opacity: 0.12;
+	}
+	.shapes span {
+		display: flex;
+		width: 56px;
+		height: 56px;
+	}
+	.page-head {
+		position: relative;
+		padding-top: 96px;
+		padding-bottom: 112px;
+		display: flex;
+		flex-direction: column;
+	}
+	.about-h1 {
+		font-family: var(--font-heading);
+		font-weight: 900;
+		font-size: 48px;
+		line-height: 1.35;
+	}
+
+	.statement {
+		padding: 120px var(--gutter);
+	}
+	.statement-inner {
+		max-width: 760px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+	}
+	.statement .eyebrow {
+		margin: 0;
+	}
+	.statement-catch {
+		font-family: var(--font-mincho);
+		font-weight: 900;
+		font-size: 44px;
+		line-height: 1.5;
+		color: var(--color-red-text);
+	}
+	.statement-body {
+		display: flex;
+		flex-direction: column;
+		gap: 28px;
+		font-family: var(--font-mincho);
+		font-size: 21px;
+		line-height: 2.1;
+	}
+	.statement-end {
+		border-top: 1px solid var(--color-divider);
+		padding-top: 40px;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		font-family: var(--font-mincho);
+		font-size: 26px;
+		font-weight: 700;
+		line-height: 1.7;
+	}
+	.statement-end .accent {
+		color: var(--color-red-text);
+	}
+
+	.vision-inner {
+		padding-top: 120px;
+		padding-bottom: 120px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 48px 64px;
+		align-items: flex-end;
+	}
+	.vision-head {
+		flex: 3 1 560px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+	.vision-head .eyebrow {
+		margin: 0;
+	}
+	.vision-catch {
+		font-family: var(--font-heading);
+		font-weight: 900;
+		font-size: 56px;
+		line-height: 1.45;
+	}
+	.vision-text {
+		flex: 2 1 360px;
+		min-width: 0;
+		font-size: 17px;
+		line-height: 1.9;
+	}
+
+	.mission,
+	.consult {
+		padding: 120px 0;
+	}
+	.outline {
+		padding: 112px 0;
+		background: var(--color-pale);
+	}
+	.split {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 48px;
+	}
+	.split-head {
+		flex: 1 1 280px;
+		min-width: 0;
+	}
+	.split-body {
+		flex: 2 1 560px;
+		min-width: 0;
+	}
+	.mission-catch {
+		font-family: var(--font-heading);
+		font-weight: 900;
+		font-size: 44px;
+		line-height: 1.35;
+	}
+	.mission-list {
+		flex: 2 1 560px;
+		min-width: 0;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-bottom: 1px solid var(--color-divider);
+	}
+	.mission-list li {
+		display: flex;
+		gap: 28px;
+		padding: 36px 0;
+		border-top: 1px solid var(--color-divider);
+	}
+	.mission-list .num {
+		font-family: var(--font-latin);
+		font-weight: 700;
+		font-size: 28px;
+		line-height: 1.3;
+		color: var(--color-red-text);
+	}
+	.mission-list div {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+	.mission-list h2 {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 28px;
+		line-height: 1.5;
+	}
+	.mission-list p {
+		font-size: 16px;
+		color: var(--color-muted);
+	}
+
+	.sub-title {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 32px;
+		line-height: 1.4;
+	}
+	.outline-table {
+		flex: 2 1 560px;
+		min-width: 0;
+		background: #ffffff;
+		border-radius: 16px;
+		padding: 12px 32px;
+		font-size: 16px;
+	}
+	.outline-table dt:last-of-type,
+	.outline-table dd:last-of-type {
+		border-bottom: none;
+	}
+
+	.consult-head {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+	.consult-head .eyebrow {
+		margin: 0;
+	}
+	.consult-note {
+		font-size: 16px;
+		color: var(--color-muted);
+	}
+
+	@media (max-width: 767px) {
+		.page-head {
+			padding-top: 56px;
+			padding-bottom: 64px;
+		}
+		.about-h1 {
+			font-size: 30px;
+			line-height: 1.4;
+		}
+		.statement {
+			padding: 72px var(--gutter);
+		}
+		.statement-inner {
+			gap: 28px;
+		}
+		.statement-catch {
+			font-size: 28px;
+		}
+		.statement-body {
+			gap: 20px;
+			font-size: 17px;
+		}
+		.statement-body br {
+			display: none;
+		}
+		.statement-end {
+			padding-top: 28px;
+			gap: 10px;
+			font-size: 20px;
+		}
+		.vision-inner {
+			padding-top: 72px;
+			padding-bottom: 72px;
+			gap: 20px;
+		}
+		.vision-head {
+			flex-basis: auto;
+		}
+		.vision-catch {
+			font-size: 30px;
+			line-height: 1.5;
+		}
+		.vision-text {
+			flex-basis: auto;
+			font-size: 16px;
+		}
+		.mission,
+		.consult,
+		.outline {
+			padding: 72px 0;
+		}
+		.split {
+			gap: 20px;
+		}
+		.mission-catch {
+			font-size: 30px;
+		}
+		.mission-list li {
+			gap: 16px;
+			padding: 24px 0;
+		}
+		.mission-list .num {
+			font-size: 22px;
+		}
+		.mission-list h2 {
+			font-size: 21px;
+		}
+		.sub-title {
+			font-size: 24px;
+		}
+		.outline-table {
+			padding: 4px 20px;
+			border-radius: 14px;
+		}
+	}
+</style>

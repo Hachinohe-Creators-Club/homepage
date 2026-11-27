@@ -1,0 +1,234 @@
+---
+import { decodeSlug, getEmDashEntry, getSeoMeta, getSiteSettings, type ImageValue } from "emdash";
+import { Image } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import ApplyButton from "../../components/ApplyButton.astro";
+import EventBlocks from "../../components/blocks/EventBlocks.astro";
+import { ctaLabel, formatLong, isoDate, receptionOf, type EventFields } from "../../lib/events";
+import { resolveSiteIdentity } from "../../utils/site-identity";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: event, cacheHint } = await getEmDashEntry("events", slug);
+if (!event) return Astro.rewrite("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const data = event.data as EventFields & {
+	id: string;
+	main_image?: ImageValue | null;
+	body?: { _type: string; _key: string }[] | null;
+};
+const reception = receptionOf(data);
+const hasApplyBlock = (data.body ?? []).some((b) => b._type === "apply");
+
+const { siteTitle } = resolveSiteIdentity(await getSiteSettings());
+const seo = getSeoMeta(event, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	path: `/events/${slug}`,
+});
+
+const info = [
+	{ label: "日時", value: formatLong(data), datetime: isoDate(data) },
+	{ label: "会場", value: data.place },
+	{ label: "参加費", value: data.fee },
+].filter((i) => i.value);
+---
+
+<Base
+	title={data.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description ?? data.lead}
+	canonical={seo.canonical}
+	content={{ collection: "events", id: data.id, slug }}
+>
+	<SiteHeader />
+	<Breadcrumb items={[{ label: "イベント", href: "/events" }, { label: data.title }]} />
+
+	<main id="main" class="frame detail">
+		<div class="head">
+			<div class="head-meta">
+				{data.series && <span class="series" lang="en" {...event.edit.series}>{data.series}</span>}
+				<span class:list={["tag", { "tag--closed": reception !== "受付中" }]}>{reception}</span>
+			</div>
+			<h1 class="title" {...event.edit.title}>{data.title}</h1>
+			{data.lead && <p class="lead" {...event.edit.lead}>{data.lead}</p>}
+		</div>
+
+		{
+			data.main_image && (
+				<div class="main-image" {...event.edit.main_image}>
+					<Image image={data.main_image} />
+				</div>
+			)
+		}
+
+		<div class="columns">
+			<article class="body">
+				<EventBlocks value={data.body} reception={reception} applyUrl={data.apply_url} />
+			</article>
+
+			<aside class="info" aria-label="開催情報">
+				{
+					info.length > 0 && (
+						<dl>
+							{info.map((i) => (
+								<div>
+									<dt>{i.label}</dt>
+									<dd>{i.datetime ? <time datetime={i.datetime}>{i.value}</time> : i.value}</dd>
+								</div>
+							))}
+						</dl>
+					)
+				}
+				{
+					hasApplyBlock && reception === "受付中" ? (
+						<a href="#apply" class="pill pill--solid info-cta">{ctaLabel(reception)}</a>
+					) : (
+						<ApplyButton reception={reception} href={data.apply_url} />
+					)
+				}
+			</aside>
+		</div>
+
+		<a href="/events" class="text-link back">← イベント一覧に戻る</a>
+	</main>
+</Base>
+
+<style>
+	.detail {
+		padding-top: 64px;
+		padding-bottom: 112px;
+		display: flex;
+		flex-direction: column;
+		gap: 48px;
+	}
+	.head {
+		max-width: 880px;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+	.head-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+	}
+	.series {
+		font-family: var(--font-latin);
+		font-weight: 700;
+		font-size: 16px;
+		letter-spacing: 0.12em;
+		color: var(--color-red-text);
+	}
+	.title {
+		font-family: var(--font-heading);
+		font-weight: 900;
+		font-size: 40px;
+		line-height: 1.4;
+	}
+	.lead {
+		font-size: 18px;
+		color: var(--color-muted);
+	}
+	.main-image :global(img) {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 7;
+		object-fit: cover;
+		border-radius: var(--radius-lg);
+	}
+
+	.columns {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 48px 64px;
+	}
+	.body {
+		flex: 999 1 560px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 56px;
+		font-size: 16px;
+	}
+	.info {
+		flex: 1 1 300px;
+		min-width: 0;
+		position: sticky;
+		top: calc(var(--header-h) + 24px);
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		border: 1px solid var(--color-divider);
+		border-radius: var(--radius-lg);
+		padding: 28px;
+	}
+	.info dl {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+	.info dl div {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+	.info dt {
+		font-size: 16px;
+		font-weight: 700;
+		color: var(--color-muted);
+	}
+	.info dd {
+		font-weight: 700;
+	}
+	.info-cta {
+		display: flex;
+		width: 100%;
+	}
+	.back {
+		align-self: flex-start;
+	}
+
+	@media (max-width: 767px) {
+		.detail {
+			padding-top: 32px;
+			padding-bottom: 72px;
+			gap: 32px;
+		}
+		.title {
+			font-size: 26px;
+			line-height: 1.45;
+		}
+		.lead {
+			font-size: 16px;
+		}
+		.main-image :global(img) {
+			aspect-ratio: 4 / 3;
+			border-radius: 16px;
+		}
+		.columns {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 32px;
+		}
+		.body {
+			flex-basis: auto;
+			gap: 40px;
+		}
+		/* スマホでは開催情報を本文の上に出す */
+		.info {
+			order: -1;
+			flex-basis: auto;
+			position: static;
+			gap: 16px;
+			padding: 20px;
+			border-radius: 16px;
+		}
+	}
+</style>
