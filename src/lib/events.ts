@@ -6,6 +6,7 @@ export type Reception = "受付中" | "締切" | "終了";
 export interface EventFields {
 	title: string;
 	series?: string;
+	/** 管理画面の選択肢（ジャム、リリースなど）。選択肢は後から増えることがある */
 	kind?: string;
 	lead?: string;
 	reception?: Reception | string;
@@ -84,9 +85,6 @@ export function formatMeta(data: EventFields): string {
 	return [data.place?.trim(), feeText].filter(Boolean).join("・");
 }
 
-export function receptionOf(data: EventFields): Reception {
-	return data.reception === "締切" || data.reception === "終了" ? data.reception : "受付中";
-}
 
 export function ctaLabel(reception: Reception): string {
 	if (reception === "受付中") return "参加を申し込む";
@@ -108,6 +106,12 @@ function endTime(data: EventFields): number {
 	const p = parts(d);
 	const nextMonth = new Date(Date.UTC(Number(p.y), Number(p.mNum), 1));
 	return nextMonth.getTime() - 9 * 60 * 60 * 1000 - 1;
+}
+
+/** 開催日（日にち未定なら月末）を過ぎたら「終了」。それまでは管理画面の値（締切／受付中） */
+export function receptionOf(data: EventFields): Reception {
+	if (endTime(data) < startOfToday()) return "終了";
+	return data.reception === "締切" ? "締切" : "受付中";
 }
 
 export async function loadEvents() {

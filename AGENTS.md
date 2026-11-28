@@ -59,9 +59,10 @@ This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`
 
 ## スキーマ（seed/seed.json）
 
-- `events`：`title`, `series`, `kind`, `lead`, `reception`（受付中／締切／終了）, `event_date`, `date_undecided`, `time_text`, `place`, `fee`, `main_image`, `apply_url`, `body`（blocks）
+- `events`：`title`, `series`, `kind`（選択肢：ジャム／リリース）, `lead`, `reception`（受付中／締切）, `event_date`, `date_undecided`, `time_text`, `place`, `fee`, `main_image`, `apply_url`, `body`（blocks）
 - `body` のブロック型：`text`, `callout`, `people`, `table`, `image`, `apply`, `links`。描画は `src/components/blocks/EventBlocks.astro` で振り分ける。型を足したらここにも足す。
-- `members`：`name`, `kana`（並び順）, `post`, `job`, `area`, `photo`, `links`。URL は持たない（`routable: false`）。
+- 受付状況の「終了」は保存しない。開催日（日にち未定なら月末）を過ぎたら `src/lib/events.ts` の `receptionOf()` が「終了」を返す。受付状況を出す所は必ずこれを通す。
+- `members`：`name`, `kana`（並び順。よみ順だけで並べる）, `post`, `job`, `org`（所属）, `area`, `photo`, `links`。URL は持たない（`routable: false`）。
 - `pages`：`title`, `eyebrow`, `content`
 - メニュー：`primary`（ヘッダー）と `footer`。空の時は `src/lib/menu.ts` の既定の項目を出す。
 
