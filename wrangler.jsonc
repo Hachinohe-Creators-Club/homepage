@@ -1,6 +1,8 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "hcrc-homepage",
+	// Cloudflare アカウント「8CRC」
+	"account_id": "177d4686754dbdd9031e3bed27bf53ab",
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
@@ -38,6 +40,13 @@
 				{
 					"binding": "MEDIA",
 					"bucket_name": "hcrc-homepage-media-staging",
+				},
+			],
+			// ログイン状態の保存先（Astro の Cloudflare アダプターが使う）
+			"kv_namespaces": [
+				{
+					"binding": "SESSION",
+					"id": "eacaea527b47484b96e1aa269b4f13b7",
 				},
 			],
 		},
