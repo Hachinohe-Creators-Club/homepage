@@ -32,6 +32,15 @@ pnpm deploy:staging
 - ステージングは URL を知っていれば誰でも見られます。検索エンジンには載せないよう、全ページに `noindex` を付けています。
 - 初回のデプロイ後、すぐに管理画面（`/_emdash/admin`）でセットアップを済ませてください。最初にセットアップを終えた人が管理者になります。
 - seed のスキーマが入るのは、セットアップ前の最初のアクセスの時だけです。その後のスキーマの変更は、管理画面か `emdash schema` で行います。
+- 空の DB への初回デプロイや、EmDash の版を上げた時は、EmDash の内部テーブルのマイグレーションが要ります。Worker が自動で当てきれずに 503 を返す時は、手元から当てます（D1 の書き込み権限のある API トークンが要ります）。
+
+```bash
+CLOUDFLARE_ENV=staging PUBLIC_SITE_ENV=staging pnpm build   # .emdash/migrations.json を作る
+pnpm exec emdash migrate --status --wrangler-config wrangler.jsonc --wrangler-env staging
+pnpm exec emdash migrate --wrangler-config wrangler.jsonc --wrangler-env staging
+```
+
+`--status` に「Migration lock: held since …」と出て先に進まない時は、[止まったロックの外し方](https://docs.emdashcms.com/deployment/core-migrations/#release-a-stuck-migration-lock)を見てください。
 
 ### 本番
 
