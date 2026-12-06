@@ -34,6 +34,7 @@
 				{
 					"binding": "DB",
 					"database_name": "hcrc-homepage-staging",
+					"database_id": "0d66bbb7-ed46-4836-99a3-8ad197b660b2",
 				},
 			],
 			"r2_buckets": [
