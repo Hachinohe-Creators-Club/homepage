@@ -12,11 +12,30 @@ pnpm dev
 - サイト：http://localhost:4321
 - 管理画面：http://localhost:4321/_emdash/admin
 
-初回は管理画面でセットアップを済ませると、`seed/seed.json` のスキーマとサンプルのイベント・メンバーが入ります。セットアップ前に中身だけ入れたい時は、次を実行します。
+ポートが使われている時は、空いている番号にずれます。起動時に出る URL を見てください。dev サーバーはバックグラウンドに残るので、止める時は `pnpm exec astro dev stop` を実行します。
+
+ローカルでも Cloudflare と同じ仕組み（D1・R2 の模擬）で動きます。データは `.wrangler/state/` に入ります。初回は管理画面でセットアップを済ませると、`seed/seed.json` のスキーマが入ります。サンプルのイベント・メンバーも、セットアップの画面で選べば入ります。
+
+## デプロイ
+
+Cloudflare Workers に置きます。データベースは D1、画像などの保存先は R2 です。設定は `wrangler.jsonc` にあります。
+
+### ステージング
 
 ```bash
-pnpm exec emdash seed seed/seed.json
+pnpm exec wrangler login   # 初回だけ。ブラウザで Cloudflare にログインする
+pnpm deploy:staging
 ```
+
+`hcrc-homepage-staging` という Worker になり、URL は `https://hcrc-homepage-staging.<アカウントのサブドメイン>.workers.dev` です。D1（`hcrc-homepage-staging`）と R2（`hcrc-homepage-media-staging`）は、無ければ初回のデプロイで作られます。
+
+- ステージングは URL を知っていれば誰でも見られます。検索エンジンには載せないよう、全ページに `noindex` を付けています。
+- 初回のデプロイ後、すぐに管理画面（`/_emdash/admin`）でセットアップを済ませてください。最初にセットアップを終えた人が管理者になります。
+- seed のスキーマが入るのは、セットアップ前の最初のアクセスの時だけです。その後のスキーマの変更は、管理画面か `emdash schema` で行います。
+
+### 本番
+
+まだ用意していません。`wrangler.jsonc` の一番上の設定が本番用です（D1 `hcrc-homepage`、R2 `hcrc-homepage-media`）。
 
 ## ページ
 
@@ -55,9 +74,10 @@ pnpm exec emdash seed seed/seed.json
 
 ## 構成
 
-- 実行環境：Node.js（`@astrojs/node`）
-- データベース：SQLite（`data.db`）
-- 画像などの保存先：`uploads/`
+- 実行環境：Cloudflare Workers（`@astrojs/cloudflare`、入口は `src/worker.ts`）
+- データベース：Cloudflare D1
+- 画像などの保存先：Cloudflare R2
+- `emdash` と `@emdash-cms/cloudflare` は同じ版（1.6.0）に固定しています。上げる時は両方そろえて、`src/worker.ts` を同じ版のテンプレートに合わせてください。
 - 色・書体・余白：`src/styles/global.css`
 
 ## 未対応

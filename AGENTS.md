@@ -3,7 +3,8 @@ This is an EmDash site -- a CMS built on Astro with a full admin UI.
 ## Commands
 
 ```bash
-pnpm dev              # Start the Astro dev server
+pnpm dev              # Start the Astro dev server (runs in the background; stop with `pnpm exec astro dev stop`)
+pnpm deploy:staging   # Build with CLOUDFLARE_ENV=staging and deploy the hcrc-homepage-staging Worker
 npx emdash types      # Regenerate TypeScript types from a running site
 ```
 
@@ -13,7 +14,9 @@ The admin UI is at `http://localhost:4321/_emdash/admin`.
 
 | File                     | Purpose                                                                            |
 | ------------------------ | ---------------------------------------------------------------------------------- |
-| `astro.config.mjs`       | Astro config with `emdash()` integration, database, and storage                    |
+| `astro.config.mjs`       | Astro config with `emdash()` integration, Cloudflare adapter, D1 and R2            |
+| `wrangler.jsonc`         | Worker config. Top level = production (not deployed yet), `env.staging` = staging   |
+| `src/worker.ts`          | Worker entry (from the @emdash-cms/cloudflare 1.6.0 template)                      |
 | `src/live.config.ts`     | EmDash loader registration (boilerplate -- don't modify)                           |
 | `seed/seed.json`         | Schema definition + demo content (collections, fields, taxonomies, menus, widgets) |
 | `emdash-env.d.ts`        | Generated types for collections (auto-regenerated on dev server start)             |
@@ -36,6 +39,8 @@ This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`
 
 ## Rules
 
+- Environments use separate D1/R2 resources. Bindings are not inherited by `env.staging`; never point staging at the production database or bucket.
+- Keep `emdash` and `@emdash-cms/cloudflare` on the same exact version.
 - All content pages must be server-rendered (`output: "server"`). No `getStaticPaths()` for CMS content.
 - Image fields are objects (`{ src, alt }`), not strings. Use `<Image image={...} />` from `"emdash/ui"`.
 - `entry.id` is the slug (for URLs). `entry.data.id` is the database ULID (for API calls like `getEntryTerms`).
