@@ -17,7 +17,7 @@ const { entry: page, cacheHint } = await getEmDashEntry("pages", slug);
 if (!page) return Astro.rewrite("/404");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
-const data = page.data as { id: string; title: string; eyebrow?: string; content?: unknown[] };
+const data = page.data as { id: string; title: string; content?: unknown[] };
 const { siteTitle } = resolveSiteIdentity(await getSiteSettings());
 const seo = getSeoMeta(page, {
 	siteTitle,
@@ -38,7 +38,6 @@ const seo = getSeoMeta(page, {
 
 	<main id="main" class="doc">
 		<div class="doc-head">
-			{data.eyebrow && <p class="eyebrow" lang="en" {...page.edit.eyebrow}>{data.eyebrow}</p>}
 			<h1 class="doc-title" {...page.edit.title}>{data.title}</h1>
 		</div>
 		<div class="prose">
@@ -60,9 +59,6 @@ const seo = getSeoMeta(page, {
 		display: flex;
 		flex-direction: column;
 		gap: 16px;
-	}
-	.doc-head .eyebrow {
-		margin: 0;
 	}
 	.doc-title {
 		font-family: var(--font-heading);

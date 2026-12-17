@@ -233,7 +233,6 @@
 			"sortOrder": 3,
 			"fields": [
 				{ "slug": "title", "label": "タイトル", "type": "string", "required": true, "searchable": true },
-				{ "slug": "eyebrow", "label": "英字ラベル（例：NEWS）", "type": "string" },
 				{ "slug": "content", "label": "本文", "type": "portableText", "searchable": true }
 			]
 		}

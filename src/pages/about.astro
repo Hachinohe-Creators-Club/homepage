@@ -1,32 +1,15 @@
 ---
 import Base from "../layouts/Base.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import HeroPattern from "../components/HeroPattern.astro";
 import ConsultForm from "../components/ConsultForm.astro";
-
-// 見出しの背景の模様（デザインどおり 12 列 × 3 段）
-const kinds = ["circle", "square", "tri", "plus"] as const;
-const shapes = Array.from({ length: 36 }, (_, i) => kinds[(i + Math.floor(i / 12)) % 4]);
 ---
 
 <Base title="当会について" mincho>
 	<div class="on-red about-hero">
-		<div class="shapes" role="img" aria-label="丸・四角・三角・十字の線画を淡く並べた模様">
-			{
-				shapes.map((kind) => (
-					<span>
-						<svg width="56" height="56" viewBox="0 0 72 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-							{kind === "circle" && <circle cx="36" cy="36" r="26" />}
-							{kind === "square" && <rect x="12" y="12" width="48" height="48" />}
-							{kind === "tri" && <path d="M36 10 L62 58 L10 58 Z" />}
-							{kind === "plus" && <path d="M36 14 V58 M14 36 H58" />}
-						</svg>
-					</span>
-				))
-			}
-		</div>
+		<HeroPattern />
 		<SiteHeader variant="glass" />
 		<div class="frame page-head">
-			<p class="eyebrow" lang="en">ABOUT</p>
 			<h1 class="about-h1">八戸クリエイターズクラブ<br />について</h1>
 		</div>
 	</div>
@@ -34,7 +17,7 @@ const shapes = Array.from({ length: 36 }, (_, i) => kinds[(i + Math.floor(i / 12
 	<main id="main">
 		<section class="statement" aria-labelledby="statement-title">
 			<div class="statement-inner">
-				<h2 id="statement-title" class="eyebrow" lang="en">STATEMENT</h2>
+				<h2 id="statement-title" class="section-label">ステートメント</h2>
 				<p class="statement-catch">この地域を愛する人へ。</p>
 				<div class="statement-body">
 					<p>私たちは、クリエイティブという名の愛で、<br />地域のくらしを楽しくしていきます。</p>
@@ -51,7 +34,7 @@ const shapes = Array.from({ length: 36 }, (_, i) => kinds[(i + Math.floor(i / 12
 		<section class="vision on-red" aria-labelledby="vision-title">
 			<div class="frame vision-inner">
 				<div class="vision-head">
-					<h2 id="vision-title" class="eyebrow" lang="en">VISION</h2>
+					<h2 id="vision-title" class="section-label">ビジョン</h2>
 					<p class="vision-catch">私たちのクリエイティブで<br />くらしを楽しくする</p>
 				</div>
 				<p class="vision-text">
@@ -63,7 +46,7 @@ const shapes = Array.from({ length: 36 }, (_, i) => kinds[(i + Math.floor(i / 12
 		<section class="mission" aria-labelledby="mission-title">
 			<div class="frame split">
 				<div class="split-head">
-					<p id="mission-title" class="eyebrow" lang="en">MISSION</p>
+					<p id="mission-title" class="section-label">ミッション</p>
 					<p class="mission-catch">プロとして</p>
 				</div>
 				<ol class="mission-list" aria-labelledby="mission-title">
@@ -88,7 +71,6 @@ const shapes = Array.from({ length: 36 }, (_, i) => kinds[(i + Math.floor(i / 12
 		<section class="outline" aria-labelledby="outline-title">
 			<div class="frame split">
 				<div class="split-head">
-					<p class="eyebrow" lang="en">OUTLINE</p>
 					<h2 id="outline-title" class="sub-title">団体概要</h2>
 				</div>
 				<dl class="kv outline-table">
@@ -111,7 +93,6 @@ const shapes = Array.from({ length: 36 }, (_, i) => kinds[(i + Math.floor(i / 12
 		<section id="consult" class="consult" aria-labelledby="consult-title">
 			<div class="frame split">
 				<div class="split-head consult-head">
-					<p class="eyebrow" lang="en">CONSULT</p>
 					<h2 id="consult-title" class="sub-title">相談フォーム</h2>
 					<p class="consult-note">
 						ご相談の内容に合う会員をご紹介します。当会は窓口として紹介までを行い、お仕事は会員と直接ご相談いただきます。返信まで[__]営業日ほどお待ちください。
@@ -129,21 +110,6 @@ const shapes = Array.from({ length: 36 }, (_, i) => kinds[(i + Math.floor(i / 12
 	.about-hero {
 		position: relative;
 		overflow: hidden;
-	}
-	.shapes {
-		position: absolute;
-		inset: -20px;
-		display: grid;
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-		align-items: center;
-		justify-items: center;
-		gap: 24px;
-		opacity: 0.12;
-	}
-	.shapes span {
-		display: flex;
-		width: 56px;
-		height: 56px;
 	}
 	.page-head {
 		position: relative;
@@ -169,7 +135,7 @@ const shapes = Array.from({ length: 36 }, (_, i) => kinds[(i + Math.floor(i / 12
 		flex-direction: column;
 		gap: 40px;
 	}
-	.statement .eyebrow {
+	.statement .section-label {
 		margin: 0;
 	}
 	.statement-catch {
@@ -217,7 +183,7 @@ const shapes = Array.from({ length: 36 }, (_, i) => kinds[(i + Math.floor(i / 12
 		flex-direction: column;
 		gap: 20px;
 	}
-	.vision-head .eyebrow {
+	.vision-head .section-label {
 		margin: 0;
 	}
 	.vision-catch {
@@ -320,9 +286,6 @@ const shapes = Array.from({ length: 36 }, (_, i) => kinds[(i + Math.floor(i / 12
 		display: flex;
 		flex-direction: column;
 		gap: 16px;
-	}
-	.consult-head .eyebrow {
-		margin: 0;
 	}
 	.consult-note {
 		font-size: 16px;

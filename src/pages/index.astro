@@ -39,7 +39,6 @@ const topEvents = upcoming.slice(0, 3);
 			<section id="about" class="about" aria-labelledby="about-title">
 				<div class="frame about-inner">
 					<div class="about-head">
-						<p class="eyebrow" lang="en">ABOUT</p>
 						<h2 id="about-title" class="about-title">八戸クリエイターズクラブ<br />について</h2>
 					</div>
 					<div class="about-body">
@@ -57,7 +56,6 @@ const topEvents = upcoming.slice(0, 3);
 	<section id="members" class="section" aria-labelledby="members-title">
 		<div class="frame stack-48">
 			<div>
-				<p class="eyebrow" lang="en">MEMBERS</p>
 				<h2 id="members-title" class="section-title">メンバー</h2>
 			</div>
 			{
@@ -74,7 +72,6 @@ const topEvents = upcoming.slice(0, 3);
 		<div class="frame stack-56">
 			<div class="split">
 				<div class="split-head">
-					<p class="eyebrow" lang="en">CREATORS JAM</p>
 					<h2 id="jam-title" class="section-title jam-title">
 						クリエイターズジャムは、<br />八戸クリエイターズクラブが<br />引き継ぎます
 					</h2>
@@ -110,7 +107,6 @@ const topEvents = upcoming.slice(0, 3);
 		<div class="frame stack-48">
 			<div class="row-head">
 				<div>
-					<p class="eyebrow" lang="en">EVENTS</p>
 					<h2 id="events-title" class="section-title">イベント</h2>
 				</div>
 				<a href="/events" class="text-link">イベント一覧へ →</a>
@@ -147,7 +143,6 @@ const topEvents = upcoming.slice(0, 3);
 		<div class="frame">
 			<div class="consult on-red">
 				<div class="consult-text">
-					<p class="eyebrow" lang="en">CONSULT</p>
 					<h2 id="consult-title" class="consult-title">クリエイターに相談したい方へ</h2>
 					<p>
 						デザイン、Web、写真、映像、編集など、ご相談の内容に合う会員をご紹介します。当会は窓口として紹介までを行い、お仕事は会員と直接ご相談いただきます。
@@ -195,7 +190,7 @@ const topEvents = upcoming.slice(0, 3);
 		display: flex;
 		flex-wrap: wrap;
 		gap: 48px;
-		align-items: flex-end;
+		align-items: flex-start;
 	}
 	.about-head {
 		flex: 1 1 300px;
@@ -387,9 +382,6 @@ const topEvents = upcoming.slice(0, 3);
 		display: flex;
 		flex-direction: column;
 		gap: 16px;
-	}
-	.consult-text .eyebrow {
-		margin: 0;
 	}
 	.consult-title {
 		font-family: var(--font-heading);
