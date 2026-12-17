@@ -68,7 +68,7 @@ This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`
 - `body` のブロック型：`text`, `callout`, `people`, `table`, `image`, `apply`, `links`。描画は `src/components/blocks/EventBlocks.astro` で振り分ける。型を足したらここにも足す。
 - 受付状況の「終了」は保存しない。開催日（日にち未定なら月末）を過ぎたら `src/lib/events.ts` の `receptionOf()` が「終了」を返す。受付状況を出す所は必ずこれを通す。
 - `members`：`name`, `kana`（並び順。よみ順だけで並べる）, `post`, `job`, `org`（所属）, `area`, `photo`, `links`。URL は持たない（`routable: false`）。
-- `pages`：`title`, `eyebrow`, `content`
+- `pages`：`title`, `content`
 - メニュー：`primary`（ヘッダー）と `footer`。空の時は `src/lib/menu.ts` の既定の項目を出す。
 
 ## 見た目のルール
@@ -76,5 +76,5 @@ This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`
 - 色・書体・余白は `src/styles/global.css` の変数で管理する。
 - 色はデザインの値のまま（赤 `#C30D23`／`#D71618`、線 `#E8DADA`）。白文字と赤のコントラストは 7:1 に届かない。基準に合わせる時の目安は `global.css` のコメントにある。
 - 本文は 16px 以上、リンクの下線は消さない。
-- 英字の小見出し（ABOUT など）は `lang="en"` を付け、14px まで。
+- セクションに英字のラベル（ABOUT など）は付けない。日本語の見出しだけにする。見出しのない区切りには `.section-label`（18px）で日本語の小見出しを付ける。
 - ブレークポイントは 768px。スマホ版デザイン（390px）は 767px 以下に当てる。

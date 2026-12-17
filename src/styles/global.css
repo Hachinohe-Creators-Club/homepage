@@ -175,16 +175,16 @@ figure {
 	color: var(--color-on-red);
 }
 
-/* 英字の小見出し（ABOUT など） */
-.eyebrow {
+/* セクションの小見出し（当会についての「ステートメント」など）。本文より大きくする */
+.section-label {
 	margin: 0 0 12px;
-	font-family: var(--font-latin);
+	font-family: var(--font-heading);
 	font-weight: 700;
-	font-size: 14px;
-	letter-spacing: 0.16em;
+	font-size: 18px;
+	line-height: 1.5;
 	color: var(--color-red-text);
 }
-.on-red .eyebrow {
+.on-red .section-label {
 	color: var(--color-on-red-sub);
 }
 
@@ -201,7 +201,7 @@ figure {
 	line-height: 1.35;
 }
 @media (max-width: 767px) {
-	.eyebrow {
+	.section-label {
 		margin-bottom: 8px;
 	}
 	.section-title {
