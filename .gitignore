@@ -5,8 +5,12 @@ dist
 uploads
 data.db
 data.db-*
+data.db.bak*
+.wrangler
 
 # Environment
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*

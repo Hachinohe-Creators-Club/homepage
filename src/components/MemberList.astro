@@ -11,6 +11,7 @@ interface MemberData {
 	kana?: string;
 	post?: string;
 	job?: string;
+	org?: string;
 	area?: string;
 	photo?: ImageValue | null;
 	links?: MemberLink[] | null;
@@ -98,6 +99,12 @@ const list = members.map((m, i) => {
 						<dd>{m.data.job}</dd>
 					</>
 				)}
+				{m.data.org && (
+					<>
+						<dt>所属</dt>
+						<dd>{m.data.org}</dd>
+					</>
+				)}
 				{m.data.area && (
 					<>
 						<dt>活動エリア</dt>
@@ -146,11 +153,6 @@ const list = members.map((m, i) => {
 		color: var(--color-ink);
 		cursor: pointer;
 		border-radius: 12px;
-	}
-	.member:hover .name {
-		text-decoration: underline;
-		text-decoration-thickness: 2px;
-		text-underline-offset: 0.25em;
 	}
 	.avatar {
 		display: flex;

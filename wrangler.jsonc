@@ -1,0 +1,55 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "hcrc-homepage",
+	// Cloudflare アカウント「8CRC」
+	"account_id": "177d4686754dbdd9031e3bed27bf53ab",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-02-24",
+	"compatibility_flags": ["nodejs_compat"],
+
+	// 本番（まだデプロイしない）。名前の D1・R2 が無ければ、初回の wrangler deploy で作られる
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "hcrc-homepage",
+		},
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "hcrc-homepage-media",
+		},
+	],
+
+	// 予約公開と定期メンテナンス用（環境にも引き継がれる）
+	"triggers": {
+		"crons": ["* * * * *"],
+	},
+
+	"env": {
+		// ステージング：pnpm deploy:staging で hcrc-homepage-staging という Worker になる。
+		// D1・R2 は引き継がれないので、本番とは別のものをここに書く（本番の DB を指さないこと）
+		"staging": {
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "hcrc-homepage-staging",
+					"database_id": "0d66bbb7-ed46-4836-99a3-8ad197b660b2",
+				},
+			],
+			"r2_buckets": [
+				{
+					"binding": "MEDIA",
+					"bucket_name": "hcrc-homepage-media-staging",
+				},
+			],
+			// ログイン状態の保存先（Astro の Cloudflare アダプターが使う）
+			"kv_namespaces": [
+				{
+					"binding": "SESSION",
+					"id": "eacaea527b47484b96e1aa269b4f13b7",
+				},
+			],
+		},
+	},
+}

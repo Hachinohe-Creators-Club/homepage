@@ -3,7 +3,8 @@ This is an EmDash site -- a CMS built on Astro with a full admin UI.
 ## Commands
 
 ```bash
-pnpm dev              # Start the Astro dev server
+pnpm dev              # Start the Astro dev server (runs in the background; stop with `pnpm exec astro dev stop`)
+pnpm deploy:staging   # Build with CLOUDFLARE_ENV=staging and deploy the hcrc-homepage-staging Worker
 npx emdash types      # Regenerate TypeScript types from a running site
 ```
 
@@ -13,7 +14,9 @@ The admin UI is at `http://localhost:4321/_emdash/admin`.
 
 | File                     | Purpose                                                                            |
 | ------------------------ | ---------------------------------------------------------------------------------- |
-| `astro.config.mjs`       | Astro config with `emdash()` integration, database, and storage                    |
+| `astro.config.mjs`       | Astro config with `emdash()` integration, Cloudflare adapter, D1 and R2            |
+| `wrangler.jsonc`         | Worker config. Top level = production (not deployed yet), `env.staging` = staging   |
+| `src/worker.ts`          | Worker entry (from the @emdash-cms/cloudflare 1.6.0 template)                      |
 | `src/live.config.ts`     | EmDash loader registration (boilerplate -- don't modify)                           |
 | `seed/seed.json`         | Schema definition + demo content (collections, fields, taxonomies, menus, widgets) |
 | `emdash-env.d.ts`        | Generated types for collections (auto-regenerated on dev server start)             |
@@ -36,6 +39,8 @@ This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`
 
 ## Rules
 
+- Environments use separate D1/R2 resources. Bindings are not inherited by `env.staging`; never point staging at the production database or bucket.
+- Keep `emdash` and `@emdash-cms/cloudflare` on the same exact version.
 - All content pages must be server-rendered (`output: "server"`). No `getStaticPaths()` for CMS content.
 - Image fields are objects (`{ src, alt }`), not strings. Use `<Image image={...} />` from `"emdash/ui"`.
 - `entry.id` is the slug (for URLs). `entry.data.id` is the database ULID (for API calls like `getEntryTerms`).
@@ -59,9 +64,10 @@ This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`
 
 ## スキーマ（seed/seed.json）
 
-- `events`：`title`, `series`, `kind`, `lead`, `reception`（受付中／締切／終了）, `event_date`, `date_undecided`, `time_text`, `place`, `fee`, `main_image`, `apply_url`, `body`（blocks）
+- `events`：`title`, `series`, `kind`（選択肢：ジャム／リリース）, `lead`, `reception`（受付中／締切）, `event_date`, `date_undecided`, `time_text`, `place`, `fee`, `main_image`, `apply_url`, `body`（blocks）
 - `body` のブロック型：`text`, `callout`, `people`, `table`, `image`, `apply`, `links`。描画は `src/components/blocks/EventBlocks.astro` で振り分ける。型を足したらここにも足す。
-- `members`：`name`, `kana`（並び順）, `post`, `job`, `area`, `photo`, `links`。URL は持たない（`routable: false`）。
+- 受付状況の「終了」は保存しない。開催日（日にち未定なら月末）を過ぎたら `src/lib/events.ts` の `receptionOf()` が「終了」を返す。受付状況を出す所は必ずこれを通す。
+- `members`：`name`, `kana`（並び順。よみ順だけで並べる）, `post`, `job`, `org`（所属）, `area`, `photo`, `links`。URL は持たない（`routable: false`）。
 - `pages`：`title`, `eyebrow`, `content`
 - メニュー：`primary`（ヘッダー）と `footer`。空の時は `src/lib/menu.ts` の既定の項目を出す。
 

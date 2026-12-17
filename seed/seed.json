@@ -162,15 +162,20 @@
 			"fields": [
 				{ "slug": "title", "label": "タイトル", "type": "string", "required": true, "searchable": true },
 				{ "slug": "series", "label": "シリーズ名・回数（例：CREATORS JAM Vol.21）", "type": "string" },
-				{ "slug": "kind", "label": "種別ラベル（例：ジャム）", "type": "string" },
+				{
+					"slug": "kind",
+					"label": "種別ラベル（トップのカードに出ます）",
+					"type": "select",
+					"validation": { "options": ["ジャム", "リリース"] }
+				},
 				{ "slug": "lead", "label": "リード文", "type": "text", "searchable": true },
 				{
 					"slug": "reception",
-					"label": "受付状況",
+					"label": "受付状況（開催日を過ぎると自動で「終了」になります）",
 					"type": "select",
 					"required": true,
 					"defaultValue": "受付中",
-					"validation": { "options": ["受付中", "締切", "終了"] }
+					"validation": { "options": ["受付中", "締切"] }
 				},
 				{ "slug": "event_date", "label": "開催日", "type": "datetime", "required": true },
 				{ "slug": "date_undecided", "label": "日にちが未定（年月だけ表示）", "type": "boolean" },
@@ -203,6 +208,7 @@
 				{ "slug": "kana", "label": "よみ（並び順に使います）", "type": "string", "required": true },
 				{ "slug": "post", "label": "役職（例：代表）", "type": "string" },
 				{ "slug": "job", "label": "職種", "type": "string" },
+				{ "slug": "org", "label": "所属（会社・屋号）", "type": "string" },
 				{ "slug": "area", "label": "活動エリア", "type": "string" },
 				{ "slug": "photo", "label": "プロフィール画像", "type": "image" },
 				{
@@ -268,7 +274,6 @@
 					"series": "CREATORS JAM Vol.21",
 					"kind": "ジャム",
 					"lead": "センスや感覚に頼らず、デザインを理屈で読み解くための講座です。",
-					"reception": "終了",
 					"event_date": "2026-08-28T14:00:00+09:00",
 					"time_text": "14:00〜",
 					"place": "風笑堂＋オンライン",
@@ -499,7 +504,6 @@
 				"status": "published",
 				"data": {
 					"title": "クリエイターズジャム Vol.20　クリエイティブ成仏会",
-					"reception": "終了",
 					"event_date": "2025-11-15T00:00:00+09:00"
 				}
 			},
@@ -510,7 +514,6 @@
 				"data": {
 					"title": "クリエイターズジャム Vol.19　クリエイターのための生成AI基礎講座",
 					"lead": "講師：大山知希（crosAI）",
-					"reception": "終了",
 					"event_date": "2025-06-28T00:00:00+09:00"
 				}
 			},
@@ -521,7 +524,6 @@
 				"data": {
 					"title": "セッション#1　アーティストファイルトーク",
 					"lead": "八戸市美術館との共催",
-					"reception": "終了",
 					"event_date": "2025-03-23T00:00:00+09:00"
 				}
 			},
@@ -532,7 +534,6 @@
 				"data": {
 					"title": "クリエイターズジャム Vol.18　地方で活きる クリエイターの見積もり講座",
 					"lead": "講師：佐々木遊（asobis）、蕨加奈子（合同会社浜と山と）",
-					"reception": "終了",
 					"event_date": "2025-01-31T00:00:00+09:00"
 				}
 			}

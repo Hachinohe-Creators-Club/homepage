@@ -46,6 +46,13 @@
 	--header-h: 85px;
 	--radius: 14px;
 	--radius-lg: 20px;
+
+	/*
+	 * hover は全体で opacity にそろえる（下線の太さや色では示さない）。
+	 * 0.8 の時の実効コントラスト：赤リンク 4.14:1、白背景の本文 8.42:1、
+	 * 赤帯の白文字 4.31:1。値を下げるとさらに下がる。
+	 */
+	--hover-opacity: 0.8;
 }
 
 @media (max-width: 767px) {
@@ -83,15 +90,28 @@ img {
 	height: auto;
 }
 
-/* リンク：下線は消さず、hover で太くする */
+/* リンク：下線は消さない */
 a {
 	color: inherit;
 	text-decoration-line: underline;
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.25em;
 }
-a:hover {
-	text-decoration-thickness: 3px;
+
+/* hover：リンクとボタンは opacity で示す */
+a,
+button {
+	transition: opacity 0.15s ease;
+}
+a:hover,
+button:not(:disabled):hover {
+	opacity: var(--hover-opacity);
+}
+@media (prefers-reduced-motion: reduce) {
+	a,
+	button {
+		transition: none;
+	}
 }
 
 :focus-visible {
@@ -210,10 +230,6 @@ figure {
 	border-radius: 999px;
 	font-weight: 700;
 	text-decoration: none;
-}
-.pill:hover {
-	text-decoration: underline;
-	text-decoration-thickness: 2px;
 }
 .pill--outline {
 	min-height: 48px;

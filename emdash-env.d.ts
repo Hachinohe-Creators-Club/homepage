@@ -82,9 +82,9 @@ export interface Event {
   status: string;
   title: string;
   series?: string;
-  kind?: string;
+  kind?: "ジャム" | "リリース";
   lead?: string;
-  reception: "受付中" | "締切" | "終了";
+  reception: "受付中" | "締切";
   event_date: string;
   date_undecided?: boolean;
   time_text?: string;
@@ -109,6 +109,7 @@ export interface Member {
   kana: string;
   post?: string;
   job?: string;
+  org?: string;
   area?: string;
   photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   links?: { "label": string; "url": string }[];

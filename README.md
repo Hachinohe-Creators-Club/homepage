@@ -12,11 +12,39 @@ pnpm dev
 - サイト：http://localhost:4321
 - 管理画面：http://localhost:4321/_emdash/admin
 
-初回は管理画面でセットアップを済ませると、`seed/seed.json` のスキーマとサンプルのイベント・メンバーが入ります。セットアップ前に中身だけ入れたい時は、次を実行します。
+ポートが使われている時は、空いている番号にずれます。起動時に出る URL を見てください。dev サーバーはバックグラウンドに残るので、止める時は `pnpm exec astro dev stop` を実行します。
+
+ローカルでも Cloudflare と同じ仕組み（D1・R2 の模擬）で動きます。データは `.wrangler/state/` に入ります。初回は管理画面でセットアップを済ませると、`seed/seed.json` のスキーマが入ります。サンプルのイベント・メンバーも、セットアップの画面で選べば入ります。
+
+## デプロイ
+
+Cloudflare Workers に置きます。データベースは D1、画像などの保存先は R2 です。設定は `wrangler.jsonc` にあります。
+
+### ステージング
 
 ```bash
-pnpm exec emdash seed seed/seed.json
+pnpm exec wrangler login   # 初回だけ。ブラウザで Cloudflare にログインする
+pnpm deploy:staging
 ```
+
+`hcrc-homepage-staging` という Worker になり、URL は `https://hcrc-homepage-staging.<アカウントのサブドメイン>.workers.dev` です。D1（`hcrc-homepage-staging`）と R2（`hcrc-homepage-media-staging`）は、無ければ初回のデプロイで作られます。
+
+- ステージングは URL を知っていれば誰でも見られます。検索エンジンには載せないよう、全ページに `noindex` を付けています。
+- 初回のデプロイ後、すぐに管理画面（`/_emdash/admin`）でセットアップを済ませてください。最初にセットアップを終えた人が管理者になります。
+- seed のスキーマが入るのは、セットアップ前の最初のアクセスの時だけです。その後のスキーマの変更は、管理画面か `emdash schema` で行います。
+- 空の DB への初回デプロイや、EmDash の版を上げた時は、EmDash の内部テーブルのマイグレーションが要ります。Worker が自動で当てきれずに 503 を返す時は、手元から当てます（D1 の書き込み権限のある API トークンが要ります）。
+
+```bash
+CLOUDFLARE_ENV=staging PUBLIC_SITE_ENV=staging pnpm build   # .emdash/migrations.json を作る
+pnpm exec emdash migrate --status --wrangler-config wrangler.jsonc --wrangler-env staging
+pnpm exec emdash migrate --wrangler-config wrangler.jsonc --wrangler-env staging
+```
+
+`--status` に「Migration lock: held since …」と出て先に進まない時は、[止まったロックの外し方](https://docs.emdashcms.com/deployment/core-migrations/#release-a-stuck-migration-lock)を見てください。
+
+### 本番
+
+まだ用意していません。`wrangler.jsonc` の一番上の設定が本番用です（D1 `hcrc-homepage`、R2 `hcrc-homepage-media`）。
 
 ## ページ
 
@@ -31,7 +59,11 @@ pnpm exec emdash seed seed/seed.json
 
 ## イベントの項目
 
-固定項目は、シリーズ名・回数、タイトル、種別ラベル、リード文、受付状況（受付中・締切・終了）、開催日、時間、会場、参加費、メイン画像、申込URLです。詳細ページの開催情報カードと申込ボタンは、この固定項目から表示します。
+固定項目は、シリーズ名・回数、タイトル、種別ラベル、リード文、受付状況、開催日、時間、会場、参加費、メイン画像、申込URLです。詳細ページの開催情報カードと申込ボタンは、この固定項目から表示します。
+
+種別ラベルは選択肢（ジャム・リリース）から選びます。選択肢は管理画面から足せます。
+
+受付状況は「受付中」か「締切」を選びます。開催日を過ぎると、自動で「終了」と表示されます。
 
 開催日が今日以降のイベントは「これからのイベント」、それより前は「これまでのイベント」に並びます。日にちが決まっていない時は「日にちが未定」にチェックを入れると、一覧では年月だけを出し、その月の末日まで「これから」に残ります。
 
@@ -45,11 +77,16 @@ pnpm exec emdash seed seed/seed.json
 - 申込：見出しと説明。ボタンの文言と押せるかどうかは、受付状況で切り替わる
 - リンク集：ラベルとURL（複数）
 
+## メンバーの項目
+
+名前、よみ、役職、職種、所属（会社・屋号）、活動エリア、プロフィール画像、リンクです。トップでは、よみ順に並びます。
+
 ## 構成
 
-- 実行環境：Node.js（`@astrojs/node`）
-- データベース：SQLite（`data.db`）
-- 画像などの保存先：`uploads/`
+- 実行環境：Cloudflare Workers（`@astrojs/cloudflare`、入口は `src/worker.ts`）
+- データベース：Cloudflare D1
+- 画像などの保存先：Cloudflare R2
+- `emdash` と `@emdash-cms/cloudflare` は同じ版（1.6.0）に固定しています。上げる時は両方そろえて、`src/worker.ts` を同じ版のテンプレートに合わせてください。
 - 色・書体・余白：`src/styles/global.css`
 
 ## 未対応
