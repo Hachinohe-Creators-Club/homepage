@@ -15,7 +15,7 @@ The admin UI is at `http://localhost:4321/_emdash/admin`.
 | File                     | Purpose                                                                            |
 | ------------------------ | ---------------------------------------------------------------------------------- |
 | `astro.config.mjs`       | Astro config with `emdash()` integration, Cloudflare adapter, D1 and R2            |
-| `wrangler.jsonc`         | Worker config. Top level = production (not deployed yet), `env.staging` = staging   |
+| `wrangler.jsonc`         | Worker config. Top level = production (not deployed yet), `env.staging` = staging  |
 | `src/worker.ts`          | Worker entry (from the @emdash-cms/cloudflare 1.6.0 template)                      |
 | `src/live.config.ts`     | EmDash loader registration (boilerplate -- don't modify)                           |
 | `seed/seed.json`         | Schema definition + demo content (collections, fields, taxonomies, menus, widgets) |
@@ -53,14 +53,14 @@ This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`
 
 ## ページ
 
-| ページ           | パス             | 中身                                                   |
-| ---------------- | ---------------- | ------------------------------------------------------ |
-| トップ           | `/`              | ファーストビュー、当会について、メンバー、ジャム、直近のイベント3件、相談 |
-| 当会について     | `/about`         | ステートメント、ビジョン、ミッション、団体概要、相談フォーム（固定の文） |
-| イベント一覧     | `/events`        | これから（開催日が近い順）とこれまで（新しい順）       |
-| イベント詳細     | `/events/[slug]` | 固定項目＋本文ブロック。右の開催情報カードは固定項目から |
-| プライバシーポリシー | `/privacy`   | 固定の文                                               |
-| 固定ページ       | `/[slug]`        | `pages` コレクションの Portable Text                   |
+| ページ               | パス             | 中身                                                                          |
+| -------------------- | ---------------- | ----------------------------------------------------------------------------- |
+| トップ               | `/`              | ファーストビュー、当クラブについて、メンバー、ジャム、直近のイベント3件、相談 |
+| 当クラブについて     | `/about`         | ステートメント、ビジョン、ミッション、団体概要、相談フォーム（固定の文）      |
+| イベント一覧         | `/events`        | これから（開催日が近い順）とこれまで（新しい順）                              |
+| イベント詳細         | `/events/[slug]` | 固定項目＋本文ブロック。右の開催情報カードは固定項目から                      |
+| プライバシーポリシー | `/privacy`       | 固定の文                                                                      |
+| 固定ページ           | `/[slug]`        | `pages` コレクションの Portable Text                                          |
 
 ## スキーマ（seed/seed.json）
 
