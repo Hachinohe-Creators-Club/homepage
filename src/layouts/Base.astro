@@ -12,7 +12,7 @@ interface Props {
 	description?: string | null;
 	image?: string | null;
 	canonical?: string | null;
-	/** 明朝体（当会についてのステートメント）を読み込む */
+	/** 明朝体（当クラブについてのステートメント）を読み込む */
 	mincho?: boolean;
 	/** プラグインのページ拡張用。コンテンツのページで渡す */
 	content?: { collection: string; id: string; slug?: string | null };
@@ -42,9 +42,7 @@ const pageCtx = createPublicPageContext({
 });
 
 const families = [
-	"Zen+Kaku+Gothic+New:wght@500;700;900",
-	"BIZ+UDPGothic:wght@400;700",
-	"Space+Grotesk:wght@500;700",
+	"Noto+Sans+JP:wght@400;500;700;900",
 	...(mincho ? ["Zen+Old+Mincho:wght@400;700;900"] : []),
 ];
 /** ステージング（PUBLIC_SITE_ENV=staging でビルド）は検索エンジンに載せない */

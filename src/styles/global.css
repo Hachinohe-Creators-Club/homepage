@@ -8,119 +8,123 @@
  */
 
 :root {
-	/* ブランドの赤 */
-	--color-red: #c30d23; /* 赤い帯・セクションの背景（デザインの bg） */
-	--color-primary: #d71618; /* ボタン・ラベル・相談カードの塗り（デザインの primary） */
-	--color-red-text: #d71618; /* 白背景の赤い文字・リンク */
-	--color-red-accent: #d71618; /* 線・アイコン */
-	--color-on-red: #ffffff;
-	--color-on-red-sub: #ffe3e0;
+  /* ブランドの赤 */
+  --color-red: #c30d23; /* 赤い帯・セクションの背景（デザインの bg） */
+  --color-primary: #d71618; /* ボタン・ラベル・相談カードの塗り（デザインの primary） */
+  --color-red-text: #d71618; /* 白背景の赤い文字・リンク */
+  --color-red-accent: #d71618; /* 線・アイコン */
+  --color-on-red: #ffffff;
+  --color-on-red-sub: #ffe3e0;
 
-	/* 文字・背景 */
-	--color-ink: #2a1e1e;
-	--color-muted: #5c4a4a;
-	--color-bg: #ffffff;
-	--color-pale: #fbf3f2;
-	--color-pale-2: #f7e9e9;
-	--color-closed: #eae6dc;
+  /* 文字・背景 */
+  --color-ink: #2a1e1e;
+  --color-muted: #5c4a4a;
+  --color-bg: #ffffff;
+  --color-pale: #fbf3f2;
+  --color-pale-2: #f7e9e9;
+  --color-closed: #eae6dc;
 
-	/* 線：装飾の区切り線と UI の境界は別の変数にする */
-	--color-divider: #e8dada;
-	--color-field-border: #cdbdbd; /* 入力欄の枠 */
-	--color-divider-on-red: rgba(255, 255, 255, 0.35);
-	--color-divider-header: rgba(255, 255, 255, 0.28);
+  /* 線：装飾の区切り線と UI の境界は別の変数にする */
+  --color-divider: #e8dada;
+  --color-field-border: #cdbdbd; /* 入力欄の枠 */
+  --color-divider-on-red: rgba(255, 255, 255, 0.35);
+  --color-divider-header: rgba(255, 255, 255, 0.28);
 
-	--color-focus: #2a1e1e;
-	--color-focus-on-red: #ffffff;
+  --color-focus: #2a1e1e;
+  --color-focus-on-red: #ffffff;
 
-	/* 書体 */
-	--font-body: "BIZ UDPGothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
-	--font-heading: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
-	--font-latin: "Space Grotesk", var(--font-body);
-	--font-mincho: "Zen Old Mincho", "Hiragino Mincho ProN", serif;
+  /* 書体 */
+  /* ゴシック体は Noto Sans JP にそろえる（本文・見出し・英数字） */
+  --font-body:
+    "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-heading: var(--font-body);
+  --font-latin: var(--font-body);
+  --font-mincho: "Zen Old Mincho", "Hiragino Mincho ProN", serif;
 
-	/* レイアウト */
-	--wide: 1200px;
-	--gutter: 24px;
-	--section-y: 112px;
-	--header-h: 85px;
-	--radius: 14px;
-	--radius-lg: 20px;
+  /* レイアウト */
+  --wide: 1200px;
+  --gutter: 24px;
+  --section-y: 112px;
+  --header-h: 85px;
+  --radius: 14px;
+  --radius-lg: 20px;
 
-	/*
+  /*
 	 * hover は全体で opacity にそろえる（下線の太さや色では示さない）。
 	 * 0.8 の時の実効コントラスト：赤リンク 4.14:1、白背景の本文 8.42:1、
 	 * 赤帯の白文字 4.31:1。値を下げるとさらに下がる。
 	 */
-	--hover-opacity: 0.8;
+  --hover-opacity: 0.8;
 }
 
 @media (max-width: 767px) {
-	:root {
-		--gutter: 20px;
-		--section-y: 72px;
-		--header-h: 73px;
-	}
+  :root {
+    --gutter: 20px;
+    --section-y: 72px;
+    --header-h: 73px;
+  }
 }
 
 *,
 *::before,
 *::after {
-	box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html {
-	scroll-padding-top: calc(var(--header-h) + 16px);
-	-webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-	margin: 0;
-	background: var(--color-bg);
-	color: var(--color-ink);
-	font-family: var(--font-body);
-	font-size: 16px;
-	line-height: 1.7;
-	/* 行頭に「ー」や小さい「ッ」などが来ないようにする */
-	line-break: strict;
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  /* 字間を少し詰める（Noto Sans JP の字と字のすき間 約0.1em を8割ほどに） */
+  letter-spacing: -0.02em;
+  /* 行頭に「ー」や小さい「ッ」などが来ないようにする */
+  line-break: strict;
 }
 
 img {
-	max-width: 100%;
-	height: auto;
+  max-width: 100%;
+  height: auto;
 }
 
 /* リンク：下線は消さない */
 a {
-	color: inherit;
-	text-decoration-line: underline;
-	text-decoration-thickness: 1px;
-	text-underline-offset: 0.25em;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
 
 /* hover：リンクとボタンは opacity で示す */
 a,
 button {
-	transition: opacity 0.15s ease;
+  transition: opacity 0.15s ease;
 }
 a:hover,
 button:not(:disabled):hover {
-	opacity: var(--hover-opacity);
+  opacity: var(--hover-opacity);
 }
 @media (prefers-reduced-motion: reduce) {
-	a,
-	button {
-		transition: none;
-	}
+  a,
+  button {
+    transition: none;
+  }
 }
 
 :focus-visible {
-	outline: 3px solid var(--color-focus);
-	outline-offset: 3px;
-	border-radius: 4px;
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 .on-red :focus-visible {
-	outline-color: var(--color-focus-on-red);
+  outline-color: var(--color-focus-on-red);
 }
 
 h1,
@@ -130,198 +134,198 @@ p,
 dl,
 dd,
 figure {
-	margin: 0;
+  margin: 0;
 }
 
 .visually-hidden {
-	position: absolute !important;
-	width: 1px;
-	height: 1px;
-	padding: 0;
-	margin: -1px;
-	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
-	white-space: nowrap;
-	border: 0;
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .skip-link {
-	position: absolute;
-	top: 8px;
-	left: 8px;
-	z-index: 100;
-	padding: 12px 20px;
-	background: var(--color-bg);
-	color: var(--color-ink);
-	font-weight: 700;
-	border-radius: 8px;
-	transform: translateY(-200%);
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 12px 20px;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-weight: 700;
+  border-radius: 8px;
+  transform: translateY(-200%);
 }
 .skip-link:focus {
-	transform: none;
+  transform: none;
 }
 
 /* ---------- 共通部品 ---------- */
 
 .frame {
-	max-width: var(--wide);
-	margin: 0 auto;
-	padding-left: var(--gutter);
-	padding-right: var(--gutter);
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
 .on-red {
-	background: var(--color-red);
-	color: var(--color-on-red);
+  background: var(--color-red);
+  color: var(--color-on-red);
 }
 
-/* セクションの小見出し（当会についての「ステートメント」など）。本文より大きくする */
+/* セクションの小見出し（当クラブについての「ステートメント」など）。本文より大きくする */
 .section-label {
-	margin: 0 0 12px;
-	font-family: var(--font-heading);
-	font-weight: 700;
-	font-size: 18px;
-	line-height: 1.5;
-	color: var(--color-red-text);
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--color-red-text);
 }
 .on-red .section-label {
-	color: var(--color-on-red-sub);
+  color: var(--color-on-red-sub);
 }
 
 .section-title {
-	font-family: var(--font-heading);
-	font-weight: 700;
-	font-size: 34px;
-	line-height: 1.4;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.4;
 }
 .page-title {
-	font-family: var(--font-heading);
-	font-weight: 900;
-	font-size: 44px;
-	line-height: 1.35;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 1.35;
 }
 @media (max-width: 767px) {
-	.section-label {
-		margin-bottom: 8px;
-	}
-	.section-title {
-		font-size: 26px;
-	}
-	.page-title {
-		font-size: 30px;
-	}
+  .section-label {
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 26px;
+  }
+  .page-title {
+    font-size: 30px;
+  }
 }
 
 .text-link {
-	font-weight: 700;
-	color: var(--color-red-text);
+  font-weight: 700;
+  color: var(--color-red-text);
 }
 .on-red .text-link {
-	color: var(--color-on-red);
+  color: var(--color-on-red);
 }
 
 /* 丸いボタン型のリンク */
 .pill {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 56px;
-	padding: 0 32px;
-	border-radius: 999px;
-	font-weight: 700;
-	text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 32px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
 }
 .pill--outline {
-	min-height: 48px;
-	padding: 0 24px;
-	border: 2px solid currentColor;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 2px solid currentColor;
 }
 .pill--solid {
-	background: var(--color-primary);
-	color: var(--color-on-red);
+  background: var(--color-primary);
+  color: var(--color-on-red);
 }
 .pill--white {
-	background: #ffffff;
-	color: var(--color-red-text);
+  background: #ffffff;
+  color: var(--color-red-text);
 }
 .pill--disabled {
-	background: var(--color-closed);
-	color: var(--color-muted);
+  background: var(--color-closed);
+  color: var(--color-muted);
 }
 
 .tag {
-	display: inline-block;
-	padding: 2px 12px;
-	border-radius: 999px;
-	background: var(--color-primary);
-	color: var(--color-on-red);
-	font-size: 16px;
-	font-weight: 700;
-	line-height: 1.6;
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-red);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
 }
 .tag--closed {
-	background: var(--color-closed);
-	color: var(--color-ink);
+  background: var(--color-closed);
+  color: var(--color-ink);
 }
 
 /* 本文ブロックの見出し（イベント詳細・固定ページ） */
 .block-heading {
-	font-family: var(--font-heading);
-	font-weight: 700;
-	font-size: 26px;
-	line-height: 1.5;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.5;
 }
 @media (max-width: 767px) {
-	.block-heading {
-		font-size: 21px;
-	}
+  .block-heading {
+    font-size: 21px;
+  }
 }
 
 /* パンくず */
 .breadcrumb {
-	border-bottom: 1px solid var(--color-divider);
+  border-bottom: 1px solid var(--color-divider);
 }
 .breadcrumb ol {
-	max-width: var(--wide);
-	margin: 0 auto;
-	padding: 14px var(--gutter);
-	list-style: none;
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 8px;
-	font-size: 16px;
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 14px var(--gutter);
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
 }
 .breadcrumb a {
-	color: var(--color-red-text);
-	font-weight: 700;
+  color: var(--color-red-text);
+  font-weight: 700;
 }
 .breadcrumb [aria-current] {
-	color: var(--color-muted);
+  color: var(--color-muted);
 }
 .breadcrumb .sep {
-	color: #8a7a7a;
+  color: #8a7a7a;
 }
 
 /* 項目名と内容の表（団体概要・開催概要など） */
 .kv {
-	display: grid;
-	grid-template-columns: 140px minmax(0, 1fr);
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
 }
 .kv dt,
 .kv dd {
-	padding: 16px 0;
-	border-bottom: 1px solid var(--color-divider);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-divider);
 }
 .kv dt {
-	font-weight: 700;
-	color: var(--color-muted);
+  font-weight: 700;
+  color: var(--color-muted);
 }
 .kv dd {
-	padding-left: 16px;
+  padding-left: 16px;
 }
 @media (max-width: 767px) {
-	.kv {
-		grid-template-columns: 96px minmax(0, 1fr);
-	}
+  .kv {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
 }

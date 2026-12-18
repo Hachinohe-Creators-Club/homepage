@@ -6,7 +6,7 @@ interface Props {
 	 * ヘッダーは常に画面の上に固定する。
 	 * overlay: 赤い背景の上で透明。スクロールすると薄く透ける（トップ）
 	 * solid: 常に赤い帯
-	 * glass: 赤い見出しの上で薄く透ける赤（当会について）
+	 * glass: 赤い見出しの上で薄く透ける赤（当クラブについて）
 	 * overlay と glass は、親要素（赤い背景）を過ぎると solid と同じ赤い帯になる
 	 */
 	variant?: "overlay" | "solid" | "glass";
@@ -73,7 +73,7 @@ const pathname = Astro.url.pathname;
 		backdrop-filter: blur(14px) saturate(160%);
 		-webkit-backdrop-filter: blur(14px) saturate(160%);
 	}
-	/* 当会について：赤い見出しの上で薄く透ける */
+	/* 当クラブについて：赤い見出しの上で薄く透ける */
 	.site-header--glass {
 		background: rgba(195, 13, 35, 0.45);
 		backdrop-filter: blur(14px) saturate(160%);
@@ -137,7 +137,7 @@ const pathname = Astro.url.pathname;
 	.brand-en {
 		font-family: var(--font-latin);
 		font-size: 14px;
-		letter-spacing: 0.14em;
+		letter-spacing: 0.112em;
 		color: var(--color-on-red-sub);
 	}
 

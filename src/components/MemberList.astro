@@ -2,35 +2,25 @@
 import type { ImageValue } from "emdash";
 import { Image } from "emdash/ui";
 
-interface MemberLink {
-	label: string;
-	url: string;
-}
+/** 一覧に出す項目だけ（所属・活動エリア・リンクは、詳細のポップアップを作る時に使う） */
 interface MemberData {
 	name: string;
-	kana?: string;
 	post?: string;
 	job?: string;
-	org?: string;
-	area?: string;
 	photo?: ImageValue | null;
-	links?: MemberLink[] | null;
 }
 interface Props {
 	members: { id: string; data: unknown }[];
 }
 
 const { members } = Astro.props;
-const list = members.map((m, i) => {
+const list = members.map((m) => {
 	const data = m.data as MemberData;
 	return {
-		key: `member-${i}`,
 		data,
 		initial: data.name.trim().charAt(0),
-		role: [data.post, data.job].filter(Boolean).join("｜"),
 		/** 「Webディレクター／Webクリエイター」を ／ の後ろで折り返せるようにする */
 		jobParts: (data.job ?? "").split("／").filter(Boolean),
-		links: (data.links ?? []).filter((l) => l?.url && l?.label),
 	};
 });
 ---
@@ -39,7 +29,7 @@ const list = members.map((m, i) => {
 	{
 		list.map((m) => (
 			<li>
-				<button type="button" class="member" aria-haspopup="dialog" data-open-dialog={`${m.key}-dialog`}>
+				<div class="member">
 					<span class="avatar">
 						{m.data.photo ? (
 							<Image image={m.data.photo} alt={m.data.photo.alt || `${m.data.name}さんの写真`} />
@@ -65,68 +55,11 @@ const list = members.map((m, i) => {
 							</span>
 						)}
 					</span>
-				</button>
+				</div>
 			</li>
 		))
 	}
 </ul>
-
-{
-	list.map((m) => (
-		<dialog id={`${m.key}-dialog`} class="member-dialog" aria-labelledby={`${m.key}-name`}>
-			<form method="dialog" class="close-form">
-				<button type="submit" class="close" aria-label="閉じる">
-					<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18" /></svg>
-				</button>
-			</form>
-			<div class="photo">
-				{m.data.photo ? (
-					<Image image={m.data.photo} alt={m.data.photo.alt || `${m.data.name}さんの写真`} />
-				) : (
-					<span role="img" aria-label={`${m.data.name}さんの写真は未登録です。名前の最初の文字「${m.initial}」を表示しています`}>
-						{m.initial}
-					</span>
-				)}
-			</div>
-			<div class="head">
-				<h3 id={`${m.key}-name`}>{m.data.name}</h3>
-				{m.role && <p>{m.role}</p>}
-			</div>
-			<dl>
-				{m.data.job && (
-					<>
-						<dt>職種</dt>
-						<dd>{m.data.job}</dd>
-					</>
-				)}
-				{m.data.org && (
-					<>
-						<dt>所属</dt>
-						<dd>{m.data.org}</dd>
-					</>
-				)}
-				{m.data.area && (
-					<>
-						<dt>活動エリア</dt>
-						<dd>{m.data.area}</dd>
-					</>
-				)}
-				{m.links.length > 0 && (
-					<>
-						<dt>リンク</dt>
-						<dd class="links">
-							{m.links.map((l) => (
-								<a href={l.url} rel="noopener noreferrer">
-									{l.label}
-								</a>
-							))}
-						</dd>
-					</>
-				)}
-			</dl>
-		</dialog>
-	))
-}
 
 <style>
 	.members {
@@ -146,13 +79,7 @@ const list = members.map((m, i) => {
 		flex-direction: column;
 		align-items: center;
 		gap: 14px;
-		background: transparent;
-		border: none;
 		padding: 4px;
-		font: inherit;
-		color: var(--color-ink);
-		cursor: pointer;
-		border-radius: 12px;
 	}
 	.avatar {
 		display: flex;
@@ -190,98 +117,9 @@ const list = members.map((m, i) => {
 		font-size: 17px;
 	}
 	.role {
-		font-size: 16px;
+		font-size: 14px;
 		line-height: 1.5;
 		color: var(--color-muted);
-	}
-
-	.member-dialog {
-		width: calc(100% - 48px);
-		max-width: 560px;
-		max-height: 90vh;
-		padding: 32px;
-		border: none;
-		border-radius: var(--radius-lg);
-		background: var(--color-bg);
-		color: var(--color-ink);
-	}
-	.member-dialog[open] {
-		display: flex;
-		flex-direction: column;
-		gap: 24px;
-	}
-	.member-dialog::backdrop {
-		background: rgba(42, 30, 30, 0.6);
-	}
-	.close-form {
-		position: absolute;
-		top: 12px;
-		right: 12px;
-	}
-	.close {
-		width: 44px;
-		height: 44px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		border-radius: 50%;
-		background: var(--color-pale-2);
-		color: var(--color-ink);
-		cursor: pointer;
-	}
-	.photo {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 100%;
-		aspect-ratio: 4 / 3;
-		overflow: hidden;
-		background: var(--color-pale-2);
-		border-radius: var(--radius);
-		font-family: var(--font-heading);
-		font-weight: 700;
-		font-size: 72px;
-		color: var(--color-red-text);
-	}
-	.photo :global(img) {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-	.head {
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
-	}
-	.head h3 {
-		font-family: var(--font-heading);
-		font-weight: 900;
-		font-size: 28px;
-	}
-	.head p {
-		font-size: 16px;
-		color: var(--color-muted);
-	}
-	dl {
-		display: grid;
-		grid-template-columns: 96px minmax(0, 1fr);
-		gap: 12px 16px;
-		font-size: 16px;
-		border-top: 1px solid var(--color-divider);
-		padding-top: 20px;
-	}
-	dt {
-		font-weight: 700;
-		color: var(--color-red-text);
-	}
-	.links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px 16px;
-	}
-	.links a {
-		color: var(--color-red-text);
-		font-weight: 700;
 	}
 
 	@media (max-width: 767px) {
@@ -302,47 +140,6 @@ const list = members.map((m, i) => {
 		.name {
 			font-size: 16px;
 		}
-		.role {
-			font-size: 16px;
-		}
-		/* スマホでは下から出るシート */
-		.member-dialog {
-			width: 100%;
-			max-width: none;
-			max-height: 88vh;
-			margin: auto 0 0;
-			padding: 24px 20px 32px;
-			border-radius: 20px 20px 0 0;
-		}
-		.member-dialog[open] {
-			gap: 18px;
-		}
-		.photo {
-			font-size: 56px;
-		}
-		.head h3 {
-			font-size: 24px;
-		}
-		dl {
-			grid-template-columns: 88px minmax(0, 1fr);
-			gap: 10px 12px;
-		}
 	}
 </style>
 
-<script>
-	for (const button of document.querySelectorAll<HTMLButtonElement>("[data-open-dialog]")) {
-		const dialog = document.getElementById(button.dataset.openDialog ?? "");
-		if (!(dialog instanceof HTMLDialogElement)) continue;
-		button.addEventListener("click", () => dialog.showModal());
-		// 背景（::backdrop）をクリックしたら閉じる
-		dialog.addEventListener("click", (event) => {
-			if (event.target === dialog) {
-				const r = dialog.getBoundingClientRect();
-				const e = event as MouseEvent;
-				const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-				if (!inside) dialog.close();
-			}
-		});
-	}
-</script>
