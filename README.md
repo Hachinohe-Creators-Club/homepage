@@ -10,7 +10,7 @@ pnpm dev
 ```
 
 - サイト：http://localhost:4321
-- 管理画面：http://localhost:4321/_emdash/admin
+- 管理画面：http://localhost:4321/\_emdash/admin
 
 ポートが使われている時は、空いている番号にずれます。起動時に出る URL を見てください。dev サーバーはバックグラウンドに残るので、止める時は `pnpm exec astro dev stop` を実行します。
 
@@ -48,14 +48,14 @@ pnpm exec emdash migrate --wrangler-config wrangler.jsonc --wrangler-env staging
 
 ## ページ
 
-| ページ | パス | 編集する場所 |
-| --- | --- | --- |
-| トップ | `/` | メンバー・イベントは管理画面、ほかは `src/pages/index.astro` |
-| 当会について | `/about` | `src/pages/about.astro` |
-| イベント一覧 | `/events` | 管理画面の「イベント」 |
-| イベント詳細 | `/events/[slug]` | 管理画面の「イベント」 |
-| プライバシーポリシー | `/privacy` | `src/pages/privacy.astro` |
-| 固定ページ | `/[slug]` | 管理画面の「固定ページ」 |
+| ページ               | パス             | 編集する場所                                                 |
+| -------------------- | ---------------- | ------------------------------------------------------------ |
+| トップ               | `/`              | メンバー・イベントは管理画面、ほかは `src/pages/index.astro` |
+| 当クラブについて     | `/about`         | `src/pages/about.astro`                                      |
+| イベント一覧         | `/events`        | 管理画面の「イベント」                                       |
+| イベント詳細         | `/events/[slug]` | 管理画面の「イベント」                                       |
+| プライバシーポリシー | `/privacy`       | `src/pages/privacy.astro`                                    |
+| 固定ページ           | `/[slug]`        | 管理画面の「固定ページ」                                     |
 
 ## イベントの項目
 
@@ -93,4 +93,4 @@ pnpm exec emdash migrate --wrangler-config wrangler.jsonc --wrangler-env staging
 
 - 相談フォームの送信先が決まっていません。`src/components/ConsultForm.astro` の TODO を見てください。
 - フッターの「会員ログイン」のリンク先が `#member-login` のままです。
-- 「当会について」の返信日数（`[__]営業日`）と、プライバシーポリシーの制定日は、デザインの空欄のままです。
+- 「当クラブについて」の返信日数（`[__]営業日`）と、プライバシーポリシーの制定日は、デザインの空欄のままです。
